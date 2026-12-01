@@ -7,6 +7,7 @@
 @prefix ns1: <https://karlhammar.com/owl2oas/o2o.owl#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pronto: <http://sw.cientopolis.org/pronto#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rail: <http://sw.cientopolis.org/inmontology/rail#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rec: <https://w3id.org/rec/core/> .
@@ -15,10 +16,25 @@
 @prefix ter: <http://sw.cientopolis.org/inmontology/ter#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix uom: <http://www.opengis.net/def/uom/OGC/1.0/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 dcterms:issued a owl:DatatypeProperty ;
     rdfs:range rdfs:Literal .
+
+prov:Agent a owl:Class .
+
+prov:Entity a owl:Class .
+
+prov:Person a owl:Class ;
+    rdfs:subClassOf prov:Agent .
+
+prov:SoftwareAgent a owl:Class ;
+    rdfs:subClassOf prov:Agent .
+
+prov:wasAttributedTo a owl:ObjectProperty ;
+    rdfs:domain prov:Entity ;
+    rdfs:range prov:Agent .
 
 geo:SpatialObject a owl:Class .
 
@@ -86,224 +102,277 @@ time:inXSDDateTimeStamp a owl:DatatypeProperty ;
 
 uom:metre a owl:NamedIndividual .
 
-io:AVE a owl:Class ;
-    rdfs:comment "The AVE method used to retrieve an entity."@en ;
-    rdfs:subClassOf io:Origin .
-
 io:Apartment a owl:Class ;
+    rdfs:comment "Unidad inmobiliaria configurada como departamento, normalmente una vivienda individual dentro de un edificio o conjunto. Clasifica la unidad ofrecida y no el aviso ni necesariamente el edificio completo."@es ;
     rdfs:comment "A real estate unit configured as an apartment."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:BasePrice a owl:Class ;
+    rdfs:comment "Característica del aviso que representa el precio de venta inicial o de referencia anunciado para un inmueble. Cada registro es una observación de precio; los cambios pueden representarse con instancias distintas y asociarse a sus respectivos tiempos mediante io:hasTime."@es ;
     rdfs:comment "The initial or base selling price of a property."@en ;
     rdfs:subClassOf io:Price .
 
 io:Condominium a owl:Class ;
+    rdfs:comment "Inmueble o parcela bajo régimen de propiedad horizontal (PH), incluido el tipo de publicación denominado Lote PH. Esta clase representa la entidad de PH anunciada; io:CondominiumUnit identifica una unidad individual que forma parte de un condominio."@es ;
     rdfs:label "Lote PH"@es ;
     rdfs:comment "A property unit classified as a condominium or horizontal property unit."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:CondominiumUnit a owl:Class ;
+    rdfs:comment "Unidad inmobiliaria individual perteneciente a un condominio. Permite distinguir la unidad ofrecida del condominio o lote PH que la contiene."@es ;
     rdfs:comment "An individual real estate unit within a condominium."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:CornerLot a owl:Class ;
+    rdfs:comment "Característica que indica que el lote está ubicado en la esquina o intersección de dos o más calles. Describe una condición del lote y no determina por sí sola su geometría ni su tipo de inmueble."@es ;
     rdfs:comment "A lot located at the intersection of two or more streets."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:CoveredSurface a owl:Class ;
+    rdfs:comment "Superficie del inmueble que está cubierta. El valor cuantitativo se vincula con io:hasSurfaceValue; debe distinguirse de la superficie descubierta, del terreno y de la superficie total."@es ;
     rdfs:comment "The portion of a property's surface area that is covered."@en ;
     rdfs:subClassOf io:Surface .
 
-io:Curation a owl:Class ;
-    rdfs:comment "The manual curation method used to retrieve or enrich entities."@en ;
-    rdfs:subClassOf io:Origin .
-
 io:FOT a owl:Class ;
+    rdfs:comment "Factor de Ocupación Total: indicador urbanístico que relaciona la superficie total edificable con la superficie del lote. Representa un factor o razón y no una medida de área en sí misma."@es ;
     rdfs:comment "The total floor area ratio (FOT), relating a building's total floor area to its lot area."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:FacadeOrientation a owl:Class ;
+    rdfs:comment "Orientación de una fachada con respecto a los puntos cardinales. El valor concreto se registra como literal mediante io:hasLiteralValue."@es ;
     rdfs:comment "The compass orientation of a building facade."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:FacadesAmnt a owl:Class ;
+    rdfs:comment "Cantidad de frentes o lados del inmueble que dan a la calle, según el significado usado por la fuente de datos. El número se registra como valor literal y no debe interpretarse automáticamente como cantidad de fachadas arquitectónicas."@es ;
     rdfs:comment "The number of street-facing sides or entrances of a building."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:Farm a owl:Class ;
+    rdfs:comment "Inmueble rural, denominado Campo en español, destinado a actividades agrícolas, ganaderas u otros usos rurales relacionados."@es ;
     rdfs:label "Campo"@es ;
     rdfs:comment "A rural property used for agricultural or related purposes."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:GatedNeighborhood a owl:Class ;
+    rdfs:comment "Barrio residencial de acceso controlado, como un barrio cerrado o club de campo. Especializa io:Neighborhood y clasifica el barrio, no un inmueble individual."@es ;
     rdfs:comment "A residential neighborhood with controlled access, including gated communities and country clubs."@en ;
     rdfs:subClassOf io:Neighborhood .
 
 io:Hotel a owl:Class ;
+    rdfs:comment "Inmueble destinado principalmente a brindar alojamiento temporario a huéspedes. La clase categoriza el inmueble; las condiciones comerciales de una oferta se describen en el aviso."@es ;
     rdfs:comment "A real estate property intended to provide temporary accommodation to guests."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:House a owl:Class ;
+    rdfs:comment "Edificio residencial concebido para servir como vivienda. Se usa para clasificar la casa ofrecida como inmueble, no una habitación ni una característica residencial aislada."@es ;
     rdfs:comment "A residential building intended to serve as a dwelling."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:IrregularLot a owl:Class ;
+    rdfs:comment "Característica que indica que el lote tiene una forma irregular, es decir, no rectangular u otra forma regular esperada. No define por sí sola el contorno exacto; para eso se necesita una geometría."@es ;
     rdfs:comment "A lot whose shape is not rectangular or otherwise regular."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:Land a owl:Class ;
+    rdfs:comment "Parcela de terreno ofrecida como inmueble."@es ;
     rdfs:comment "A parcel of land offered as real estate."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:LandSurface a owl:Class ;
+    rdfs:comment "Área superficial del terreno o parcela asociada al inmueble. Permite registrar el área del suelo por separado de las superficies cubiertas o construidas."@es ;
     rdfs:comment "The surface area of the land associated with a property."@en ;
     rdfs:subClassOf io:Surface .
 
 io:MaintenanceFee a owl:Class ;
+    rdfs:comment "Característica del aviso que representa un cargo periódico por mantenimiento, expensas o gastos comunes asociados al inmueble ofrecido."@es ;
     rdfs:comment "A recurring fee for the maintenance or shared expenses of a property."@en ;
     rdfs:subClassOf io:Price .
 
 io:Multioffering a owl:Class ;
+    rdfs:comment "Característica del aviso que indica que una sola publicación anuncia más de un inmueble. No implica que esos inmuebles constituyan una única propiedad ni que compartan titularidad."@es ;
     rdfs:comment "A boolean listing feature indicating that one publication advertises multiple real estate properties."@en ;
     rdfs:subClassOf io:ListingFeature .
 
 io:ParkingLot a owl:Class ;
+    rdfs:comment "Unidad inmobiliaria destinada al estacionamiento de vehículos, por ejemplo una cochera ofrecida como unidad independiente."@es ;
     rdfs:comment "A real estate unit intended for parking vehicles."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:PopularNeighborhood a owl:Class ;
+    rdfs:comment "Barrio popular identificado en el Registro Nacional de Barrios Populares (RENABAP) de Argentina. Esta clase expresa esa clasificación y no sustituye la identidad territorial, la dirección ni la geometría del barrio."@es ;
     rdfs:comment "A working-class neighborhood listed in Argentina's RENABAP registry."@en ;
     rdfs:subClassOf io:Neighborhood .
 
 io:PreSale a owl:Class ;
+    rdfs:comment "Característica del aviso que indica que el inmueble se ofrece antes de estar terminado, por ejemplo mientras está en construcción. No determina por sí sola una fecha de entrega ni el estado físico actual del inmueble."@es ;
     rdfs:comment "A boolean listing feature indicating that a property is offered for sale before it is completed, for example while it is under construction."@en ;
     rdfs:subClassOf io:ListingFeature .
 
 io:PropertyAge a owl:Class ;
+    rdfs:comment "Antigüedad declarada del inmueble. Un valor cero indica que la propiedad es nueva."@es ;
     rdfs:comment "The age of a property; a value of zero indicates that it is newly built."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
-io:Scraper a owl:Class ;
-    rdfs:comment "The web-scraping method used to retrieve entities from source websites."@en ;
-    rdfs:subClassOf io:Origin .
-
 io:Store a owl:Class ;
+    rdfs:comment "Local o unidad de uso comercial ofrecida como inmueble. La clase identifica el tipo de propiedad, no la actividad comercial que eventualmente funcione allí."@es ;
     rdfs:comment "A commercial premises offered as real estate."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:SwimmingPool a owl:Class ;
+    rdfs:comment "Característica que expresa si el inmueble dispone de piscina propia. La clase identifica el atributo; el estado concreto se representa con el valor de la característica."@es ;
     rdfs:comment "A feature indicating whether a property has its own swimming pool."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:TotalSurface a owl:Class ;
+    rdfs:comment "Superficie total informada para un inmueble. El alcance de total depende de la fuente de datos; no debe suponerse que equivale a la suma de áreas cubierta y descubierta salvo que la fuente lo establezca."@es ;
     rdfs:comment "The total surface area associated with a property."@en ;
     rdfs:subClassOf io:Surface .
 
 io:UncoveredSurface a owl:Class ;
+    rdfs:comment "Superficie no cubierta asociada al inmueble, por ejemplo un patio o terraza descubierta cuando la fuente la contabiliza como tal."@es ;
     rdfs:comment "The portion of a property's surface area that is not covered."@en ;
     rdfs:subClassOf io:Surface .
 
 io:UndividedLot a owl:Class ;
+    rdfs:comment "Característica que indica que el lote se ofrece como indivisible y no puede subdividirse para su venta. Describe una condición del lote, no su forma geométrica."@es ;
     rdfs:comment "A lot that cannot be subdivided for sale."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:Warehouse a owl:Class ;
+    rdfs:comment "Edificio cuyo uso principal es el almacenamiento o una actividad industrial."@es ;
     rdfs:comment "A building intended primarily for storage or industrial use."@en ;
     rdfs:subClassOf rec:RealEstate .
 
 io:address a owl:DatatypeProperty ;
+    rdfs:comment "Street name and number recorded as the textual value of a postal address."@en ;
+    rdfs:comment "Calle y altura registradas como valor textual de una dirección postal."@es ;
     rdfs:domain io:PostalAddress ;
     rdfs:range xsd:string .
 
 io:curatedBy a owl:ObjectProperty ;
+    rdfs:comment "Links a feature to the user account that curated or enriched it."@en ;
+    rdfs:comment "Vincula una característica con la cuenta de usuario que la curó o enriqueció."@es ;
     rdfs:domain io:Feature ;
     rdfs:range sioc:UserAccount .
 
 io:dimensionExpression a owl:DatatypeProperty ;
+    rdfs:comment "Textual expression of lot dimensions, retained when the source provides measurements in a combined or irregular form."@en ;
+    rdfs:comment "Expresión textual de las dimensiones del lote, conservada cuando la fuente presenta las medidas en un formato combinado o irregular."@es ;
     rdfs:domain io:LotDimensions ;
     rdfs:range xsd:string .
 
 io:hasAddressValue a owl:ObjectProperty ;
+    rdfs:comment "Links an address feature to its structured postal address value."@en ;
+    rdfs:comment "Vincula una característica de dirección con su valor de dirección postal estructurado."@es ;
     rdfs:domain io:Address ;
     rdfs:range io:PostalAddress ;
     rdfs:subPropertyOf io:hasValue .
 
 io:hasDepthSide a owl:ObjectProperty ;
+    rdfs:comment "Links lot dimensions to a depth-side segment; multiple values can represent irregular or segmented boundaries."@en ;
+    rdfs:comment "Vincula las dimensiones de un lote con un segmento de profundidad; varios valores pueden representar límites irregulares o segmentados."@es ;
     rdfs:domain io:LotDimensions ;
     rdfs:range io:LotSide ;
     rdfs:subPropertyOf io:hasLotSide .
 
 io:hasFrontSide a owl:ObjectProperty ;
+    rdfs:comment "Links lot dimensions to a front-side segment; multiple values can represent lots with more than one frontage."@en ;
+    rdfs:comment "Vincula las dimensiones de un lote con un segmento de frente; varios valores pueden representar lotes con más de un frente."@es ;
     rdfs:domain io:LotDimensions ;
     rdfs:range io:LotSide ;
     rdfs:subPropertyOf io:hasLotSide .
 
 io:hasLength a owl:ObjectProperty ;
+    rdfs:comment "Links a measurable lot-side segment to its quantitative length specification."@en ;
+    rdfs:comment "Vincula un segmento medible del lote con su especificación cuantitativa de longitud."@es ;
     rdfs:domain io:LotSide ;
     rdfs:range pronto:SizeSpecification .
 
 io:hasListingFeature a owl:ObjectProperty ;
+    rdfs:comment "Links a real estate listing to a feature that describes the listing or its offer, rather than the real estate itself."@en ;
+    rdfs:comment "Vincula una publicación inmobiliaria con una característica que describe el aviso o sus condiciones de oferta, y no el inmueble en sí."@es ;
     rdfs:domain pronto:RealEstateListing ;
     rdfs:range io:ListingFeature ;
     rdfs:subPropertyOf io:hasFeature .
 
 io:hasLiteralValue a owl:DatatypeProperty ;
+    rdfs:comment "Associates a feature with a literal value, such as a number, text, or boolean."@en ;
+    rdfs:comment "Asocia una característica con un valor literal, como un número, texto o valor booleano."@es ;
     rdfs:domain io:Feature ;
     rdfs:range rdfs:Literal .
 
-io:hasOrigin a owl:ObjectProperty ;
-    rdfs:domain io:Feature ;
-    rdfs:range io:Origin .
-
 io:hasPriceValue a owl:ObjectProperty ;
+    rdfs:comment "Links a price feature to a GoodRelations price specification, which can carry an amount and currency."@en ;
+    rdfs:comment "Vincula una característica de precio con una especificación de precio de GoodRelations, que puede incluir importe y moneda."@es ;
     rdfs:domain io:Price ;
     rdfs:range gr:PriceSpecification ;
     rdfs:subPropertyOf io:hasValue .
 
 io:hasRealEstateFeature a owl:ObjectProperty ;
+    rdfs:comment "Links a real estate entity to a feature that describes the property itself."@en ;
+    rdfs:comment "Vincula un inmueble con una característica que describe la propiedad misma."@es ;
     rdfs:domain rec:RealEstate ;
     rdfs:range io:RealEstateFeature ;
     rdfs:subPropertyOf io:hasFeature .
 
 io:hasSurfaceValue a owl:ObjectProperty ;
+    rdfs:comment "Links a surface feature to a quantitative size specification, including its value and unit of measurement."@en ;
+    rdfs:comment "Vincula una característica de superficie con una especificación cuantitativa de tamaño, que incluye valor y unidad de medida."@es ;
     rdfs:domain io:Surface ;
     rdfs:range pronto:SizeSpecification ;
     rdfs:subPropertyOf io:hasValue .
 
 io:hasTime a owl:ObjectProperty ;
+    rdfs:comment "Associates a feature with the instant or interval at which its value was recorded or applies."@en ;
+    rdfs:comment "Asocia una característica con el instante o intervalo en que se registró su valor o en que resulta válido."@es ;
     rdfs:domain io:Feature ;
     rdfs:subPropertyOf time:hasTime .
 
 io:municipality a owl:ObjectProperty ;
+    rdfs:comment "Identifies the municipality or partido component of a postal address, when known."@en ;
+    rdfs:comment "Identifica el municipio o partido de una dirección postal, cuando se conoce."@es ;
     rdfs:domain io:PostalAddress ;
     rdfs:range io:Municipality .
 
 io:neighborhood a owl:ObjectProperty ;
+    rdfs:comment "Identifies the neighborhood component of a postal address, when known."@en ;
+    rdfs:comment "Identifica el barrio de una dirección postal, cuando se conoce."@es ;
     rdfs:domain io:PostalAddress ;
     rdfs:range io:Neighborhood .
 
 io:province a owl:ObjectProperty ;
+    rdfs:comment "Identifies the province component of a postal address, when known."@en ;
+    rdfs:comment "Identifica la provincia de una dirección postal, cuando se conoce."@es ;
     rdfs:domain io:PostalAddress ;
     rdfs:range io:Province .
 
 io:reviewedBy a owl:ObjectProperty ;
+    rdfs:comment "Links a feature to the user account that reviewed it."@en ;
+    rdfs:comment "Vincula una característica con la cuenta de usuario que la revisó."@es ;
     rdfs:domain io:Feature ;
     rdfs:range sioc:UserAccount .
 
 io:town a owl:ObjectProperty ;
+    rdfs:comment "Identifies the town or locality component of a postal address, when known."@en ;
+    rdfs:comment "Identifica la localidad de una dirección postal, cuando se conoce."@es ;
     rdfs:domain io:PostalAddress ;
     rdfs:range io:Town .
 
 <http://sw.cientopolis.org/inmontology/> a owl:Ontology ;
+    vann:preferredNamespacePrefix "io" ;
+    vann:preferredNamespaceUri "http://sw.cientopolis.org/inmontology#" ;
+    owl:imports <http://www.w3.org/ns/prov#> ;
     rdfs:label "inmontology"@en ;
     rdfs:comment "An ontology for representing real estate listings, properties and their features, geographic and administrative regions, and railway entities in the project datasets."@en .
 
 rail:RailwayLine a owl:Class ;
+    rdfs:comment "Línea o recorrido ferroviario representado como entidad geográfica. Especializa rail:RailwayFeature."@es ;
     rdfs:comment "A railway route represented as a geographic feature."@en ;
     rdfs:subClassOf rail:RailwayFeature .
 
 rail:Station a owl:Class ;
+    rdfs:comment "Estación ferroviaria representada como entidad geográfica. Especializa rail:RailwayFeature."@es ;
     rdfs:comment "A railway station represented as a geographic feature."@en ;
     rdfs:subClassOf rail:RailwayFeature .
 
@@ -312,24 +381,29 @@ rail:Station a owl:Class ;
     rdfs:comment "The territorial and railway vocabularies represented as geographic features in the project datasets."@en .
 
 ter:Department a owl:Class ;
+    rdfs:comment "Subdivisión administrativa de una provincia; en la provincia de Buenos Aires corresponde a un partido. Especializa ter:Region."@es ;
     rdfs:comment "An administrative subdivision of a province; in Buenos Aires Province, this corresponds to a partido."@en ;
     rdfs:subClassOf ter:Region .
 
 ter:GatedNeighborhood a owl:Class ;
+    rdfs:comment "Barrio residencial de acceso controlado, incluidos barrios cerrados y clubes de campo, representado como región geográfica. Especializa ter:Neighborhood."@es ;
     rdfs:label "Barrio cerrado"@es ;
     rdfs:comment "A residential neighborhood with controlled access, including gated communities and country clubs."@en ;
     rdfs:subClassOf ter:Neighborhood .
 
 ter:Locality a owl:Class ;
+    rdfs:comment "Localidad representada como región geográfica y administrativa del conjunto de datos. Especializa ter:Region."@es ;
     rdfs:comment "A locality represented as a geographic and administrative region."@en ;
     rdfs:subClassOf ter:Region .
 
 ter:PopularNeighborhood a owl:Class ;
+    rdfs:comment "Barrio popular incluido en el registro RENABAP de Argentina y representado como región geográfica. Especializa ter:Neighborhood."@es ;
     rdfs:label "Barrio popular"@es ;
     rdfs:comment "A working-class neighborhood listed in Argentina's RENABAP registry."@en ;
     rdfs:subClassOf ter:Neighborhood .
 
 ter:Province a owl:Class ;
+    rdfs:comment "Provincia modelada como entidad geográfica y administrativa. Especializa ter:Region."@es ;
     rdfs:comment "A province represented as an administrative and geographic region."@en ;
     rdfs:subClassOf ter:Region .
 
@@ -349,18 +423,22 @@ sioc:Post a owl:Class ;
         foaf:Document .
 
 io:Address a owl:Class ;
+    rdfs:comment "Característica que registra que un inmueble tiene una dirección postal. La instancia enlaza con el valor estructurado de la dirección mediante io:hasAddressValue."@es ;
     rdfs:comment "A feature that represents the presence of an address for a real estate."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:Municipality a owl:Class ;
+    rdfs:comment "Municipio o partido perteneciente a una provincia, representado como región administrativa. Puede usarse para identificar el componente municipal de una dirección postal."@es ;
     rdfs:comment "A municipality or partido within a province, represented as a geographic region."@en ;
     rdfs:subClassOf rec:Region .
 
 io:Province a owl:Class ;
+    rdfs:comment "Provincia representada como región administrativa y geográfica. Puede utilizarse para identificar la provincia de una dirección postal."@es ;
     rdfs:comment "A province represented as an administrative and geographic region."@en ;
     rdfs:subClassOf rec:Region .
 
 io:Town a owl:Class ;
+    rdfs:comment "Localidad o subdivisión de un municipio, como una delegación, representada como región. Puede identificar el componente de localidad de una dirección postal."@es ;
     rdfs:comment "A locality or municipal subdivision, such as a delegation, within a municipality."@en ;
     rdfs:subClassOf rec:Region .
 
@@ -391,18 +469,23 @@ sioc:UserAccount a owl:Class ;
     rdfs:subClassOf foaf:OnlineAccount .
 
 io:hasFeature a owl:ObjectProperty ;
-    rdfs:comment "Feature of a real estate or listing."@en ;
+    rdfs:comment "Links a real estate entity or listing to one of its features."@en ;
+    rdfs:comment "Vincula un inmueble o una publicación con una de sus características."@es ;
     rdfs:range io:Feature .
 
 io:hasLotSide a owl:ObjectProperty ;
+    rdfs:comment "Links a lot-dimensions feature to a measurable side or boundary segment of the lot."@en ;
+    rdfs:comment "Vincula una característica de dimensiones del lote con uno de sus lados o segmentos medibles de límite."@es ;
     rdfs:domain io:LotDimensions ;
     rdfs:range io:LotSide .
 
 rail:RailwayFeature a owl:Class ;
+    rdfs:comment "Entidad ferroviaria con representación geográfica, como una estación o una línea. Especializa geo:Feature y sirve de clase base para los elementos del módulo ferroviario."@es ;
     rdfs:comment "A geographically represented railway entity, such as a station or railway line."@en ;
     rdfs:subClassOf geo:Feature .
 
 ter:Neighborhood a owl:Class ;
+    rdfs:comment "Barrio representado como región geográfica, con posibilidad de asociarle una geometría. Especializa ter:Region."@es ;
     rdfs:comment "A neighborhood represented as a geographic region."@en ;
     rdfs:subClassOf ter:Region .
 
@@ -471,32 +554,37 @@ Compatibility with schema.org: This class is equivalent to http://schema.org/Qua
         gr:PriceSpecification .
 
 io:Neighborhood a owl:Class ;
+    rdfs:comment "Barrio asociado a una dirección o a un inmueble. La clase genérica no presupone que el barrio pertenezca a una categoría especial ni a un registro oficial."@es ;
     rdfs:comment "A neighborhood represented as a geographic region."@en ;
     rdfs:subClassOf rec:Region .
 
 io:Price a owl:Class ;
+    rdfs:comment "Clase base para características de precio asociadas a un aviso. io:hasPriceValue enlaza el dato con una especificación GoodRelations que puede incluir importe y moneda; io:hasTime permite conservar observaciones hechas en momentos diferentes."@es ;
     rdfs:comment "A price-related feature associated with a real estate listing."@en ;
     rdfs:subClassOf io:ListingFeature .
 
 io:hasValue a owl:ObjectProperty ;
+    rdfs:comment "Generic relation from a feature to the resource that represents its value; specialized by address, price, and surface value properties."@en ;
+    rdfs:comment "Relación genérica entre una característica y el recurso que representa su valor; tiene especializaciones para direcciones, precios y superficies."@es ;
     rdfs:domain io:Feature .
 
 io:ListingFeature a owl:Class ;
+    rdfs:comment "Característica que describe el aviso inmobiliario o sus condiciones de oferta, como el precio, la preventa o la publicación de varios inmuebles. Se diferencia de io:RealEstateFeature, que describe al inmueble mismo."@es ;
     rdfs:comment "A feature that describes a real estate listing rather than the real estate itself."@en ;
     rdfs:subClassOf io:Feature .
 
 io:LotDimensions a owl:Class ;
+    rdfs:comment "Característica que agrupa medidas de los segmentos de frente y profundidad de un lote. Los segmentos se enlazan mediante io:hasFrontSide e io:hasDepthSide; io:dimensionExpression puede conservar la expresión textual original."@es ;
     rdfs:comment "The measurements of one or more front and depth segments of a lot."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
 io:LotSide a owl:Class ;
+    rdfs:comment "Segmento medible de un lado o límite de un lote, por ejemplo un frente o un tramo de profundidad. Su medida se vincula mediante io:hasLength con una especificación cuantitativa."@es ;
     rdfs:comment "A measurable side or boundary segment of a lot."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
-io:Origin a owl:Class ;
-    rdfs:comment "The method by which these entities were retrieved."@en .
-
 io:Surface a owl:Class ;
+    rdfs:comment "Clase base para una característica que representa un área superficial de un inmueble. Sus subclases indican qué área se mide y io:hasSurfaceValue enlaza la medida y su unidad."@es ;
     rdfs:comment "A feature that represents a surface area of real estate."@en ;
     rdfs:subClassOf io:RealEstateFeature .
 
@@ -506,15 +594,19 @@ rec:Region a owl:Class ;
     rdfs:subClassOf rec:Space .
 
 io:PostalAddress a owl:Class ;
+    rdfs:comment "Valor estructurado que contiene una dirección postal. io:address guarda el texto de calle y altura, y las propiedades territoriales pueden enlazar provincia, municipio, localidad y barrio cuando se conocen."@es ;
     rdfs:comment "A postal address associated with a real estate or one of its features."@en .
 
 ter:Region a owl:Class ;
+    rdfs:comment "Entidad geográfica o administrativa canónica del conjunto de datos. Especializa tanto geo:Feature como rec:Region, por lo que puede representarse geográficamente y ubicarse dentro de otra región."@es ;
     rdfs:comment "A canonical geographic or administrative entity in the dataset."@en ;
     rdfs:subClassOf geo:Feature,
         rec:Region .
 
 io:Feature a owl:Class ;
-    rdfs:comment "An aspect of a real estate or listing, including a value and the time at which it was recorded."@en .
+    rdfs:comment "Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo; como prov:Entity, también admite relaciones de procedencia."@es ;
+    rdfs:comment "An aspect of a real estate or listing, including a value and the time at which it was recorded."@en ;
+    rdfs:subClassOf prov:Entity .
 
 rec:RealEstate a owl:Class ;
     rdfs:label "Real estate"@en ;
@@ -530,5 +622,6 @@ rec:RealEstate a owl:Class ;
     ns1:included true .
 
 io:RealEstateFeature a owl:Class ;
+    rdfs:comment "Característica cuyo sujeto es el inmueble, como su dirección, superficie, antigüedad, orientación o condición del lote. Se enlaza con rec:RealEstate mediante io:hasRealEstateFeature."@es ;
     rdfs:comment "A feature that describes the real estate itself."@en ;
     rdfs:subClassOf io:Feature .

@@ -7,7 +7,8 @@
 - [`inmontology.ttl`](inmontology.ttl): ontología principal en Turtle, formato recomendado para leer y editar.
 - [`inmontology.rdf`](inmontology.rdf): serialización RDF/XML de la ontología principal.
 - [`spatial.rdf`](spatial.rdf): módulo territorial y ferroviario en RDF/XML.
-- `rec/`, `pronto/`, `geosparql/`, `gr/`, `sioc/`, `time/`, `foaf/` y `dc/`: copias locales de vocabularios externos referenciados por la ontología.
+- `rec/`, `pronto/`, `geosparql/`, `gr/`, `sioc/`, `time/`, `foaf/`, `dc/` y `prov/`: copias locales de vocabularios externos referenciados por la ontología.
+- [`prov/prov.rdf`](prov/prov.rdf): serialización RDF/XML oficial de PROV-O, usada por la ontología principal.
 
 La ontología principal tiene el IRI `http://sw.cientopolis.org/inmontology/`. Sus términos centrales usan el espacio de nombres `http://sw.cientopolis.org/inmontology#` (prefijo `io:`). El módulo espacial se identifica con `http://sw.cientopolis.org/inmontology/spatial`; sus términos territoriales usan `/ter#` y los ferroviarios `/rail#`.
 
@@ -17,14 +18,14 @@ La ontología principal tiene el IRI `http://sw.cientopolis.org/inmontology/`. S
 
 Las publicaciones inmobiliarias se representan con `pronto:RealEstateListing`, que extiende `gr:Offering` y `sioc:Post`. Las propiedades se modelan con `rec:RealEstate`; inmontology agrega tipos más específicos, como `io:Apartment`, `io:House`, `io:Land`, `io:Condominium`, `io:Farm`, `io:Store`, `io:Hotel`, `io:ParkingLot` y `io:Warehouse`.
 
-`io:Feature` es la clase base para las características y permite asociar un origen (`io:hasOrigin`), un valor (`io:hasValue`) y una marca temporal (`io:hasTime`). Se distinguen:
+`io:Feature` es la clase base para las características; también es una `prov:Entity`, por lo que puede tener procedencia. Se distinguen:
 
 - `io:RealEstateFeature`, para atributos de la propiedad, como superficies, antigüedad, orientación de fachada, piscina o dimensiones del lote.
 - `io:ListingFeature`, para atributos de la publicación, como precio, preventa o publicación de varias propiedades.
 
 Las propiedades `io:hasRealEstateFeature` y `io:hasListingFeature` vinculan cada clase de características con el recurso correspondiente. `io:hasLiteralValue` sirve para valores literales; `io:hasSurfaceValue` y `io:hasPriceValue` enlazan especificaciones de tamaño y precio, respectivamente. El vocabulario también incluye `io:curatedBy` e `io:reviewedBy` para registrar cuentas responsables de curar o revisar características.
 
-Los orígenes (`io:Origin`) incluyen `io:AVE` para valores obtenidos mediante extracción automática de atributos y `io:Scraper` para datos recuperados de sitios web. `io:Curation` permite identificar el enriquecimiento o la revisión manual. La marca temporal puede representar cuándo se obtuvo o registró un valor. Esto permite conservar procedencia y cambios de una característica a lo largo del tiempo.
+La procedencia se representa con PROV-O: `io:Feature` es una `prov:Entity`, y `prov:wasAttributedTo` vincula cada característica con el agente responsable de su obtención. En los ejemplos, `io:scraper` e `io:ave` identifican esos agentes.
 
 ### Direcciones y territorio
 
@@ -69,31 +70,36 @@ io:feature_address_1_real_estate_site3_46639008 a io:Address ;
     io:hasAddressValue [ a io:PostalAddress ;
         io:address "56 1100"^^xsd:string ;
         io:municipality io:municipality_La_Plata_province_Buenos_Aires ;
-        io:province io:province_Buenos_Aires ] .
+        io:province io:province_Buenos_Aires ] ;
+    prov:wasAttributedTo io:scraper .
 
 io:feature_age_1_real_estate_site3_46639008 a io:PropertyAge ;
     io:hasLiteralValue "10"^^xsd:integer ;
     io:hasTime [ a time:Instant ;
-        time:inXSDDateTimeStamp "2024-02-02T00:00:00-03:00"^^xsd:dateTimeStamp ] .
+        time:inXSDDateTimeStamp "2024-02-02T00:00:00-03:00"^^xsd:dateTimeStamp ] ;
+    prov:wasAttributedTo io:ave .
 
 io:feature_covered_1_real_estate_site3_46639008 a io:CoveredSurface ;
     io:hasSurfaceValue [ a pronto:SizeSpecification ;
         gr:hasUnitOfMeasurement "m²"^^xsd:string ;
-        gr:hasValue "28"^^xsd:float ] .
+        gr:hasValue "28"^^xsd:float ] ;
+    prov:wasAttributedTo io:ave .
 
 io:feature_price_1_listing_site3_46639008 a io:BasePrice ;
     io:hasPriceValue [ a gr:UnitPriceSpecification ;
         gr:hasCurrency "USD"^^xsd:string ;
         gr:hasCurrencyValue "50000.0"^^xsd:float ] ;
     io:hasTime [ a time:Instant ;
-        time:inXSDDateTimeStamp "2024-02-02T00:00:00-03:00"^^xsd:dateTimeStamp ] .
+        time:inXSDDateTimeStamp "2024-02-02T00:00:00-03:00"^^xsd:dateTimeStamp ] ;
+    prov:wasAttributedTo io:scraper .
 
 io:feature_price_2_listing_site3_46639008 a io:BasePrice ;
     io:hasPriceValue [ a gr:UnitPriceSpecification ;
         gr:hasCurrency "USD"^^xsd:string ;
         gr:hasCurrencyValue "45000.0"^^xsd:float ] ;
     io:hasTime [ a time:Instant ;
-        time:inXSDDateTimeStamp "2024-03-02T00:00:00-03:00"^^xsd:dateTimeStamp ] .
+        time:inXSDDateTimeStamp "2024-03-02T00:00:00-03:00"^^xsd:dateTimeStamp ] ;
+    prov:wasAttributedTo io:scraper .
 ```
 
 El ejemplo ilustra cómo el aviso se relaciona con la propiedad mediante `sioc:about`; las características del aviso y del inmueble se enlazan por separado. También muestra valores tipados con GoodRelations/Pronto y la asociación temporal que permite conservar cambios, como la reducción del precio. En el grafo completo se incluyen más datos del aviso, la cuenta que lo publicó, superficies y geometría.
@@ -115,7 +121,4 @@ Los archivos de vocabularios externos incluidos en el repositorio son copias loc
 ## Uso
 
 Los archivos pueden cargarse en herramientas compatibles con RDF/OWL. Use `inmontology.ttl` para inspección y edición legible, o `inmontology.rdf` si su herramienta requiere RDF/XML. Para trabajar con el módulo territorial y ferroviario, cargue también `spatial.rdf` (o el IRI de la ontología espacial cuando su entorno resuelva importaciones).
-
-El repositorio contiene vocabularios, no una aplicación ejecutable: no define comandos de instalación, compilación o ejecución.
-
 
