@@ -1,0 +1,172 @@
+[ {
+  "@id" : "http://sw.cientopolis.org/inmontology/rail#RailwayFeature",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A geographically represented railway entity, such as a station or railway line."
+  }, {
+    "@language" : "es",
+    "@value" : "Entidad ferroviaria con representación geográfica, como una estación o una línea. Especializa geo:Feature y sirve de clase base para los elementos del módulo ferroviario."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://www.opengis.net/ont/geosparql#Feature"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/rail#RailwayLine",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A railway route represented as a geographic feature."
+  }, {
+    "@language" : "es",
+    "@value" : "Línea o recorrido ferroviario representado como entidad geográfica. Especializa rail:RailwayFeature."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/rail#RailwayFeature"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/rail#Station",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A railway station represented as a geographic feature."
+  }, {
+    "@language" : "es",
+    "@value" : "Estación ferroviaria representada como entidad geográfica. Especializa rail:RailwayFeature."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/rail#RailwayFeature"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/spatial",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "The territorial and railway vocabularies represented as geographic features in the project datasets."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "inmontology spatial module"
+  } ],
+  "http://www.w3.org/2002/07/owl#imports" : [ {
+    "@id" : "http://www.opengis.net/ont/geosparql"
+  }, {
+    "@id" : "https://w3id.org/rec/core/3.3/"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#Department",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "An administrative subdivision of a province; in Buenos Aires Province, this corresponds to a partido."
+  }, {
+    "@language" : "es",
+    "@value" : "Subdivisión administrativa de una provincia; en la provincia de Buenos Aires corresponde a un partido. Especializa ter:Region."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A residential neighborhood with controlled access, including gated communities and country clubs."
+  }, {
+    "@language" : "es",
+    "@value" : "Barrio residencial de acceso controlado, incluidos barrios cerrados y clubes de campo, representado como región geográfica. Especializa ter:Neighborhood."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Barrio cerrado"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Neighborhood"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#Locality",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A locality represented as a geographic and administrative region."
+  }, {
+    "@language" : "es",
+    "@value" : "Localidad representada como región geográfica y administrativa del conjunto de datos. Especializa ter:Region."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#Neighborhood",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A neighborhood represented as a geographic region."
+  }, {
+    "@language" : "es",
+    "@value" : "Barrio representado como región geográfica, con posibilidad de asociarle una geometría. Especializa ter:Region."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A working-class neighborhood listed in Argentina's RENABAP registry."
+  }, {
+    "@language" : "es",
+    "@value" : "Barrio popular incluido en el registro RENABAP de Argentina y representado como región geográfica. Especializa ter:Neighborhood."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Barrio popular"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Neighborhood"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#Province",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A province represented as an administrative and geographic region."
+  }, {
+    "@language" : "es",
+    "@value" : "Provincia modelada como entidad geográfica y administrativa. Especializa ter:Region."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#Region",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "A canonical geographic or administrative entity in the dataset."
+  }, {
+    "@language" : "es",
+    "@value" : "Entidad geográfica o administrativa canónica del conjunto de datos. Especializa tanto geo:Feature como rec:Region, por lo que puede representarse geográficamente y ubicarse dentro de otra región."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "http://www.opengis.net/ont/geosparql#Feature"
+  }, {
+    "@id" : "https://w3id.org/rec/core/Region"
+  } ]
+}, {
+  "@id" : "http://sw.cientopolis.org/inmontology/ter#locatedIn",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#TransitiveProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://sw.cientopolis.org/inmontology/ter#Region"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subPropertyOf" : [ {
+    "@id" : "https://w3id.org/rec/core/locatedIn"
+  } ]
+}, {
+  "@id" : "http://www.opengis.net/ont/geosparql#Feature",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ]
+} ]

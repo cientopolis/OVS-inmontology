@@ -1,0 +1,108 @@
+@prefix : <http://sw.cientopolis.org/inmontology/spatial#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://sw.cientopolis.org/inmontology/spatial#> .
+
+<http://sw.cientopolis.org/inmontology/spatial> rdf:type owl:Ontology ;
+                                                 owl:imports <http://www.opengis.net/ont/geosparql> ,
+                                                             <https://w3id.org/rec/core/3.3/> ;
+                                                 rdfs:comment "The territorial and railway vocabularies represented as geographic features in the project datasets."@en ;
+                                                 rdfs:label "inmontology spatial module"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://sw.cientopolis.org/inmontology/ter#locatedIn
+<http://sw.cientopolis.org/inmontology/ter#locatedIn> rdf:type owl:ObjectProperty ;
+                                                      rdfs:subPropertyOf <https://w3id.org/rec/core/locatedIn> ;
+                                                      rdf:type owl:TransitiveProperty ;
+                                                      rdfs:domain <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                      rdfs:range <http://sw.cientopolis.org/inmontology/ter#Region> .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://sw.cientopolis.org/inmontology/rail#RailwayFeature
+<http://sw.cientopolis.org/inmontology/rail#RailwayFeature> rdf:type owl:Class ;
+                                                            rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Feature> ;
+                                                            rdfs:comment "A geographically represented railway entity, such as a station or railway line."@en ,
+                                                                         "Entidad ferroviaria con representación geográfica, como una estación o una línea. Especializa geo:Feature y sirve de clase base para los elementos del módulo ferroviario."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/rail#RailwayLine
+<http://sw.cientopolis.org/inmontology/rail#RailwayLine> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://sw.cientopolis.org/inmontology/rail#RailwayFeature> ;
+                                                         rdfs:comment "A railway route represented as a geographic feature."@en ,
+                                                                      "Línea o recorrido ferroviario representado como entidad geográfica. Especializa rail:RailwayFeature."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/rail#Station
+<http://sw.cientopolis.org/inmontology/rail#Station> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/rail#RailwayFeature> ;
+                                                     rdfs:comment "A railway station represented as a geographic feature."@en ,
+                                                                  "Estación ferroviaria representada como entidad geográfica. Especializa rail:RailwayFeature."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Department
+<http://sw.cientopolis.org/inmontology/ter#Department> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                       rdfs:comment "An administrative subdivision of a province; in Buenos Aires Province, this corresponds to a partido."@en ,
+                                                                    "Subdivisión administrativa de una provincia; en la provincia de Buenos Aires corresponde a un partido. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood
+<http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood> rdf:type owl:Class ;
+                                                              rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Neighborhood> ;
+                                                              rdfs:comment "A residential neighborhood with controlled access, including gated communities and country clubs."@en ,
+                                                                           "Barrio residencial de acceso controlado, incluidos barrios cerrados y clubes de campo, representado como región geográfica. Especializa ter:Neighborhood."@es ;
+                                                              rdfs:label "Barrio cerrado"@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Locality
+<http://sw.cientopolis.org/inmontology/ter#Locality> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                     rdfs:comment "A locality represented as a geographic and administrative region."@en ,
+                                                                  "Localidad representada como región geográfica y administrativa del conjunto de datos. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Neighborhood
+<http://sw.cientopolis.org/inmontology/ter#Neighborhood> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                         rdfs:comment "A neighborhood represented as a geographic region."@en ,
+                                                                      "Barrio representado como región geográfica, con posibilidad de asociarle una geometría. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood
+<http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Neighborhood> ;
+                                                                rdfs:comment "A working-class neighborhood listed in Argentina's RENABAP registry."@en ,
+                                                                             "Barrio popular incluido en el registro RENABAP de Argentina y representado como región geográfica. Especializa ter:Neighborhood."@es ;
+                                                                rdfs:label "Barrio popular"@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Province
+<http://sw.cientopolis.org/inmontology/ter#Province> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                     rdfs:comment "A province represented as an administrative and geographic region."@en ,
+                                                                  "Provincia modelada como entidad geográfica y administrativa. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Region
+<http://sw.cientopolis.org/inmontology/ter#Region> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Feature> ,
+                                                                   <https://w3id.org/rec/core/Region> ;
+                                                   rdfs:comment "A canonical geographic or administrative entity in the dataset."@en ,
+                                                                "Entidad geográfica o administrativa canónica del conjunto de datos. Especializa tanto geo:Feature como rec:Region, por lo que puede representarse geográficamente y ubicarse dentro de otra región."@es .
+
+
+###  http://www.opengis.net/ont/geosparql#Feature
+<http://www.opengis.net/ont/geosparql#Feature> rdf:type owl:Class .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/
