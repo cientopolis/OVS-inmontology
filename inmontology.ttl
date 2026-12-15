@@ -2,13 +2,16 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix geof: <http://www.opengis.net/def/function/geosparql/> .
 @prefix gr: <http://purl.org/goodrelations/v1#> .
 @prefix io: <http://sw.cientopolis.org/inmontology#> .
 @prefix ns1: <https://karlhammar.com/owl2oas/o2o.owl#> .
+@prefix ofn: <http://www.ontotext.com/sparql/functions/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix pronto: <http://sw.cientopolis.org/pronto#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rail: <http://sw.cientopolis.org/inmontology/rail#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rec: <https://w3id.org/rec/core/> .
 @prefix sioc: <http://rdfs.org/sioc/ns#> .
@@ -604,7 +607,7 @@ ter:Region a owl:Class ;
         rec:Region .
 
 io:Feature a owl:Class ;
-    rdfs:comment "Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo; como prov:Entity, también admite relaciones de procedencia."@es ;
+    rdfs:comment "Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo."@es ;
     rdfs:comment "An aspect of a real estate or listing, including a value and the time at which it was recorded."@en ;
     rdfs:subClassOf prov:Entity .
 

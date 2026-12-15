@@ -1,0 +1,923 @@
+@prefix : <http://sw.cientopolis.org/inmontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://sw.cientopolis.org/inmontology/> .
+
+<http://sw.cientopolis.org/inmontology/> rdf:type owl:Ontology ;
+                                          owl:imports <http://www.w3.org/ns/prov#> ;
+                                          <http://purl.org/vocab/vann/preferredNamespacePrefix> "io" ;
+                                          <http://purl.org/vocab/vann/preferredNamespaceUri> "http://sw.cientopolis.org/inmontology#" ;
+                                          rdfs:comment "An ontology for representing real estate listings, properties and their features, geographic and administrative regions, and railway entities in the project datasets."@en ,
+                                                       "The territorial and railway vocabularies represented as geographic features in the project datasets."@en ;
+                                          rdfs:label "inmontology"@en ,
+                                                     "inmontology spatial module"@en .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/elements/1.1/contributor
+<http://purl.org/dc/elements/1.1/contributor> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/creator
+<http://purl.org/dc/elements/1.1/creator> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/date
+<http://purl.org/dc/elements/1.1/date> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/elements/1.1/description
+<http://purl.org/dc/elements/1.1/description> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+<http://purl.org/vocab/vann/preferredNamespacePrefix> rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+<http://purl.org/vocab/vann/preferredNamespaceUri> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+<http://www.w3.org/2004/02/skos/core#definition> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#editorialNote
+<http://www.w3.org/2004/02/skos/core#editorialNote> rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#prefLabel
+<http://www.w3.org/2004/02/skos/core#prefLabel> rdf:type owl:AnnotationProperty .
+
+
+###  https://karlhammar.com/owl2oas/o2o.owl#endpoint
+<https://karlhammar.com/owl2oas/o2o.owl#endpoint> rdf:type owl:AnnotationProperty .
+
+
+###  https://karlhammar.com/owl2oas/o2o.owl#included
+<https://karlhammar.com/owl2oas/o2o.owl#included> rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.opengis.net/ont/geosparql#wktLiteral
+<http://www.opengis.net/ont/geosparql#wktLiteral> rdf:type rdfs:Datatype .
+
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://rdfs.org/sioc/ns#about
+<http://rdfs.org/sioc/ns#about> rdf:type owl:ObjectProperty ;
+                                rdfs:domain <http://rdfs.org/sioc/ns#Item> .
+
+
+###  http://rdfs.org/sioc/ns#has_creator
+<http://rdfs.org/sioc/ns#has_creator> rdf:type owl:ObjectProperty ;
+                                      rdfs:range <http://rdfs.org/sioc/ns#UserAccount> .
+
+
+###  http://rdfs.org/sioc/ns#has_space
+<http://rdfs.org/sioc/ns#has_space> rdf:type owl:ObjectProperty ;
+                                    rdfs:range <http://rdfs.org/sioc/ns#Space> .
+
+
+###  http://sw.cientopolis.org/inmontology#curatedBy
+<http://sw.cientopolis.org/inmontology#curatedBy> rdf:type owl:ObjectProperty ;
+                                                  rdfs:domain <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                  rdfs:range <http://rdfs.org/sioc/ns#UserAccount> ;
+                                                  rdfs:comment "Links a feature to the user account that curated or enriched it."@en ,
+                                                               "Vincula una característica con la cuenta de usuario que la curó o enriqueció."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasAddressValue
+<http://sw.cientopolis.org/inmontology#hasAddressValue> rdf:type owl:ObjectProperty ;
+                                                        rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasValue> ;
+                                                        rdfs:domain <http://sw.cientopolis.org/inmontology#Address> ;
+                                                        rdfs:range <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                                        rdfs:comment "Links an address feature to its structured postal address value."@en ,
+                                                                     "Vincula una característica de dirección con su valor de dirección postal estructurado."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasDepthSide
+<http://sw.cientopolis.org/inmontology#hasDepthSide> rdf:type owl:ObjectProperty ;
+                                                     rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasLotSide> ;
+                                                     rdfs:domain <http://sw.cientopolis.org/inmontology#LotDimensions> ;
+                                                     rdfs:range <http://sw.cientopolis.org/inmontology#LotSide> ;
+                                                     rdfs:comment "Links lot dimensions to a depth-side segment; multiple values can represent irregular or segmented boundaries."@en ,
+                                                                  "Vincula las dimensiones de un lote con un segmento de profundidad; varios valores pueden representar límites irregulares o segmentados."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasFeature
+<http://sw.cientopolis.org/inmontology#hasFeature> rdf:type owl:ObjectProperty ;
+                                                   rdfs:range <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                   rdfs:comment "Links a real estate entity or listing to one of its features."@en ,
+                                                                "Vincula un inmueble o una publicación con una de sus características."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasFrontSide
+<http://sw.cientopolis.org/inmontology#hasFrontSide> rdf:type owl:ObjectProperty ;
+                                                     rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasLotSide> ;
+                                                     rdfs:domain <http://sw.cientopolis.org/inmontology#LotDimensions> ;
+                                                     rdfs:range <http://sw.cientopolis.org/inmontology#LotSide> ;
+                                                     rdfs:comment "Links lot dimensions to a front-side segment; multiple values can represent lots with more than one frontage."@en ,
+                                                                  "Vincula las dimensiones de un lote con un segmento de frente; varios valores pueden representar lotes con más de un frente."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasLength
+<http://sw.cientopolis.org/inmontology#hasLength> rdf:type owl:ObjectProperty ;
+                                                  rdfs:domain <http://sw.cientopolis.org/inmontology#LotSide> ;
+                                                  rdfs:range <http://sw.cientopolis.org/pronto#SizeSpecification> ;
+                                                  rdfs:comment "Links a measurable lot-side segment to its quantitative length specification."@en ,
+                                                               "Vincula un segmento medible del lote con su especificación cuantitativa de longitud."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasListingFeature
+<http://sw.cientopolis.org/inmontology#hasListingFeature> rdf:type owl:ObjectProperty ;
+                                                          rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasFeature> ;
+                                                          rdfs:domain <http://sw.cientopolis.org/pronto#RealEstateListing> ;
+                                                          rdfs:range <http://sw.cientopolis.org/inmontology#ListingFeature> ;
+                                                          rdfs:comment "Links a real estate listing to a feature that describes the listing or its offer, rather than the real estate itself."@en ,
+                                                                       "Vincula una publicación inmobiliaria con una característica que describe el aviso o sus condiciones de oferta, y no el inmueble en sí."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasLotSide
+<http://sw.cientopolis.org/inmontology#hasLotSide> rdf:type owl:ObjectProperty ;
+                                                   rdfs:domain <http://sw.cientopolis.org/inmontology#LotDimensions> ;
+                                                   rdfs:range <http://sw.cientopolis.org/inmontology#LotSide> ;
+                                                   rdfs:comment "Links a lot-dimensions feature to a measurable side or boundary segment of the lot."@en ,
+                                                                "Vincula una característica de dimensiones del lote con uno de sus lados o segmentos medibles de límite."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasPriceValue
+<http://sw.cientopolis.org/inmontology#hasPriceValue> rdf:type owl:ObjectProperty ;
+                                                      rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasValue> ;
+                                                      rdfs:domain <http://sw.cientopolis.org/inmontology#Price> ;
+                                                      rdfs:range <http://purl.org/goodrelations/v1#PriceSpecification> ;
+                                                      rdfs:comment "Links a price feature to a GoodRelations price specification, which can carry an amount and currency."@en ,
+                                                                   "Vincula una característica de precio con una especificación de precio de GoodRelations, que puede incluir importe y moneda."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasRealEstateFeature
+<http://sw.cientopolis.org/inmontology#hasRealEstateFeature> rdf:type owl:ObjectProperty ;
+                                                             rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasFeature> ;
+                                                             rdfs:domain <https://w3id.org/rec/core/RealEstate> ;
+                                                             rdfs:range <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                             rdfs:comment "Links a real estate entity to a feature that describes the property itself."@en ,
+                                                                          "Vincula un inmueble con una característica que describe la propiedad misma."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasSurfaceValue
+<http://sw.cientopolis.org/inmontology#hasSurfaceValue> rdf:type owl:ObjectProperty ;
+                                                        rdfs:subPropertyOf <http://sw.cientopolis.org/inmontology#hasValue> ;
+                                                        rdfs:domain <http://sw.cientopolis.org/inmontology#Surface> ;
+                                                        rdfs:range <http://sw.cientopolis.org/pronto#SizeSpecification> ;
+                                                        rdfs:comment "Links a surface feature to a quantitative size specification, including its value and unit of measurement."@en ,
+                                                                     "Vincula una característica de superficie con una especificación cuantitativa de tamaño, que incluye valor y unidad de medida."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#hasTime
+<http://sw.cientopolis.org/inmontology#hasTime> rdf:type owl:ObjectProperty ;
+                                                rdfs:subPropertyOf <http://www.w3.org/2006/time#hasTime> ;
+                                                rdfs:domain <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                rdfs:comment "Asocia una característica con el instante o intervalo en que se registró su valor o en que resulta válido."@es ,
+                                                             "Associates a feature with the instant or interval at which its value was recorded or applies."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#hasValue
+<http://sw.cientopolis.org/inmontology#hasValue> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                 rdfs:comment "Generic relation from a feature to the resource that represents its value; specialized by address, price, and surface value properties."@en ,
+                                                              "Relación genérica entre una característica y el recurso que representa su valor; tiene especializaciones para direcciones, precios y superficies."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#municipality
+<http://sw.cientopolis.org/inmontology#municipality> rdf:type owl:ObjectProperty ;
+                                                     rdfs:domain <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                                     rdfs:range <http://sw.cientopolis.org/inmontology#Municipality> ;
+                                                     rdfs:comment "Identifica el municipio o partido de una dirección postal, cuando se conoce."@es ,
+                                                                  "Identifies the municipality or partido component of a postal address, when known."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#neighborhood
+<http://sw.cientopolis.org/inmontology#neighborhood> rdf:type owl:ObjectProperty ;
+                                                     rdfs:domain <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                                     rdfs:range <http://sw.cientopolis.org/inmontology#Neighborhood> ;
+                                                     rdfs:comment "Identifica el barrio de una dirección postal, cuando se conoce."@es ,
+                                                                  "Identifies the neighborhood component of a postal address, when known."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#province
+<http://sw.cientopolis.org/inmontology#province> rdf:type owl:ObjectProperty ;
+                                                 rdfs:domain <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                                 rdfs:range <http://sw.cientopolis.org/inmontology#Province> ;
+                                                 rdfs:comment "Identifica la provincia de una dirección postal, cuando se conoce."@es ,
+                                                              "Identifies the province component of a postal address, when known."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#reviewedBy
+<http://sw.cientopolis.org/inmontology#reviewedBy> rdf:type owl:ObjectProperty ;
+                                                   rdfs:domain <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                   rdfs:range <http://rdfs.org/sioc/ns#UserAccount> ;
+                                                   rdfs:comment "Links a feature to the user account that reviewed it."@en ,
+                                                                "Vincula una característica con la cuenta de usuario que la revisó."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#town
+<http://sw.cientopolis.org/inmontology#town> rdf:type owl:ObjectProperty ;
+                                             rdfs:domain <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                             rdfs:range <http://sw.cientopolis.org/inmontology#Town> ;
+                                             rdfs:comment "Identifica la localidad de una dirección postal, cuando se conoce."@es ,
+                                                          "Identifies the town or locality component of a postal address, when known."@en .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#locatedIn
+<http://sw.cientopolis.org/inmontology/ter#locatedIn> rdf:type owl:ObjectProperty ;
+                                                      rdfs:subPropertyOf <https://w3id.org/rec/core/locatedIn> ;
+                                                      rdf:type owl:TransitiveProperty ;
+                                                      rdfs:domain <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                      rdfs:range <http://sw.cientopolis.org/inmontology/ter#Region> .
+
+
+###  http://www.opengis.net/ont/geosparql#hasGeometry
+<http://www.opengis.net/ont/geosparql#hasGeometry> rdf:type owl:ObjectProperty ;
+                                                   rdfs:range <http://www.opengis.net/ont/geosparql#Geometry> .
+
+
+###  http://www.w3.org/2006/time#hasTime
+<http://www.w3.org/2006/time#hasTime> rdf:type owl:ObjectProperty ;
+                                      rdfs:range <http://www.w3.org/2006/time#TemporalEntity> ;
+                                      rdfs:comment "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa."@es ,
+                                                   "Supports the association of a temporal entity (instant or interval) to any thing"@en ;
+                                      rdfs:label "has time"@en ,
+                                                 "tiene tiempo"@es ;
+                                      <http://www.w3.org/2004/02/skos/core#definition> "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa."@es ,
+                                                                                       "Supports the association of a temporal entity (instant or interval) to any thing"@en ;
+                                      <http://www.w3.org/2004/02/skos/core#editorialNote> "Característica arriesgada -añadida en la revisión del 2017 que no ha sido todavía utilizada de forma amplia."@es ,
+                                                                                          "Feature at risk - added in 2017 revision, and not yet widely used. "@en .
+
+
+###  http://www.w3.org/ns/prov#wasAttributedTo
+<http://www.w3.org/ns/prov#wasAttributedTo> rdf:type owl:ObjectProperty ;
+                                            rdfs:domain <http://www.w3.org/ns/prov#Entity> ;
+                                            rdfs:range <http://www.w3.org/ns/prov#Agent> .
+
+
+###  https://w3id.org/rec/core/includes
+<https://w3id.org/rec/core/includes> rdf:type owl:ObjectProperty ;
+                                     rdfs:domain <https://w3id.org/rec/core/Collection> .
+
+
+###  https://w3id.org/rec/core/locatedIn
+<https://w3id.org/rec/core/locatedIn> rdf:type owl:ObjectProperty ;
+                                      rdfs:range <https://w3id.org/rec/core/Space> ;
+                                      rdfs:label "located in"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://purl.org/dc/terms/issued
+<http://purl.org/dc/terms/issued> rdf:type owl:DatatypeProperty ;
+                                  rdfs:range rdfs:Literal .
+
+
+###  http://purl.org/goodrelations/v1#hasCurrency
+<http://purl.org/goodrelations/v1#hasCurrency> rdf:type owl:DatatypeProperty ;
+                                               rdfs:domain <http://purl.org/goodrelations/v1#PriceSpecification> ;
+                                               rdfs:range xsd:string .
+
+
+###  http://purl.org/goodrelations/v1#hasCurrencyValue
+<http://purl.org/goodrelations/v1#hasCurrencyValue> rdf:type owl:DatatypeProperty ;
+                                                    rdfs:domain <http://purl.org/goodrelations/v1#PriceSpecification> ;
+                                                    rdfs:range xsd:float .
+
+
+###  http://purl.org/goodrelations/v1#hasUnitOfMeasurement
+<http://purl.org/goodrelations/v1#hasUnitOfMeasurement> rdf:type owl:DatatypeProperty ;
+                                                        rdfs:range xsd:string .
+
+
+###  http://purl.org/goodrelations/v1#hasValue
+<http://purl.org/goodrelations/v1#hasValue> rdf:type owl:DatatypeProperty ;
+                                            rdfs:domain <http://purl.org/goodrelations/v1#QuantitativeValue> ;
+                                            rdfs:range rdfs:Literal .
+
+
+###  http://sw.cientopolis.org/inmontology#address
+<http://sw.cientopolis.org/inmontology#address> rdf:type owl:DatatypeProperty ;
+                                                rdfs:domain <http://sw.cientopolis.org/inmontology#PostalAddress> ;
+                                                rdfs:range xsd:string ;
+                                                rdfs:comment "Calle y altura registradas como valor textual de una dirección postal."@es ,
+                                                             "Street name and number recorded as the textual value of a postal address."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#dimensionExpression
+<http://sw.cientopolis.org/inmontology#dimensionExpression> rdf:type owl:DatatypeProperty ;
+                                                            rdfs:domain <http://sw.cientopolis.org/inmontology#LotDimensions> ;
+                                                            rdfs:range xsd:string ;
+                                                            rdfs:comment "Expresión textual de las dimensiones del lote, conservada cuando la fuente presenta las medidas en un formato combinado o irregular."@es ,
+                                                                         "Textual expression of lot dimensions, retained when the source provides measurements in a combined or irregular form."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#hasLiteralValue
+<http://sw.cientopolis.org/inmontology#hasLiteralValue> rdf:type owl:DatatypeProperty ;
+                                                        rdfs:domain <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                        rdfs:range rdfs:Literal ;
+                                                        rdfs:comment "Asocia una característica con un valor literal, como un número, texto o valor booleano."@es ,
+                                                                     "Associates a feature with a literal value, such as a number, text, or boolean."@en .
+
+
+###  http://sw.cientopolis.org/pronto#has_number_of_rooms
+<http://sw.cientopolis.org/pronto#has_number_of_rooms> rdf:type owl:DatatypeProperty .
+
+
+###  http://www.opengis.net/ont/geosparql#asWKT
+<http://www.opengis.net/ont/geosparql#asWKT> rdf:type owl:DatatypeProperty ;
+                                             rdfs:domain <http://www.opengis.net/ont/geosparql#Geometry> ;
+                                             rdfs:range <http://www.opengis.net/ont/geosparql#wktLiteral> .
+
+
+###  http://www.w3.org/2006/time#inXSDDateTimeStamp
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> rdf:type owl:DatatypeProperty ;
+                                                 rdfs:domain <http://www.w3.org/2006/time#Instant> ;
+                                                 rdfs:range xsd:dateTimeStamp .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://purl.org/goodrelations/v1#Offering
+<http://purl.org/goodrelations/v1#Offering> rdf:type owl:Class ;
+                                            owl:disjointWith <http://purl.org/goodrelations/v1#PriceSpecification> ,
+                                                             <http://purl.org/goodrelations/v1#QuantitativeValue> ;
+                                            rdfs:comment """An offering represents the public, not necessarily binding, not necessarily exclusive, announcement by a gr:BusinessEntity to provide (or seek) a certain gr:BusinessFunction for a certain gr:ProductOrService to a specified target audience. An offering is specified by the type of product or service or bundle it refers to, what business function is being offered (sales, rental, ...), and a set of commercial properties. It can either refer to 
+(1) a clearly specified instance (gr:Individual),
+(2) to a set of anonymous instances of a given type (gr:SomeItems),
+(3) a product model specification (gr:ProductOrServiceModel), see also section 3.3.3 of the GoodRelations Technical Report. 
+
+An offering may be constrained in terms of the eligible type of business partner, countries, quantities, and other commercial properties. The definition of the commercial properties, the type of product offered, and the business function are explained in other parts of this vocabulary in more detail.
+
+Example: Peter Miller offers to repair TV sets made by Siemens, Volkswagen Innsbruck sells a particular instance of a Volkswagen Golf at $10,000.
+
+Compatibility with schema.org: This class is a superclass to http://schema.org/Offer, since gr:Offering can also represent demand."""@en ;
+                                            rdfs:isDefinedBy <http://purl.org/goodrelations/v1> ;
+                                            rdfs:label "Offering"@en .
+
+
+###  http://purl.org/goodrelations/v1#PriceSpecification
+<http://purl.org/goodrelations/v1#PriceSpecification> rdf:type owl:Class ;
+                                                      owl:disjointWith <http://purl.org/goodrelations/v1#QuantitativeValue> ;
+                                                      rdfs:comment "The superclass of all price specifications."@en ;
+                                                      rdfs:isDefinedBy <http://purl.org/goodrelations/v1> ;
+                                                      rdfs:label "Price specification"@en .
+
+
+###  http://purl.org/goodrelations/v1#QuantitativeValue
+<http://purl.org/goodrelations/v1#QuantitativeValue> rdf:type owl:Class ;
+                                                     rdfs:comment """A quantitative value is a numerical interval that represents the range of a certain gr:quantitativeProductOrServiceProperty in terms of the lower and upper bounds for a particular gr:ProductOrService. It is to be interpreted in combination with the respective unit of measurement. Most quantitative values are intervals even if they are in practice often treated as a single point value.
+	
+Example: a weight between 10 and 25 kilogramms, a length between 10 and 15 milimeters.
+
+Compatibility with schema.org: This class is equivalent to http://schema.org/Quantity."""@en ;
+                                                     rdfs:isDefinedBy <http://purl.org/goodrelations/v1> ;
+                                                     rdfs:label "Quantitative value"@en .
+
+
+###  http://purl.org/goodrelations/v1#UnitPriceSpecification
+<http://purl.org/goodrelations/v1#UnitPriceSpecification> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://purl.org/goodrelations/v1#PriceSpecification> .
+
+
+###  http://rdfs.org/sioc/ns#Item
+<http://rdfs.org/sioc/ns#Item> rdf:type owl:Class .
+
+
+###  http://rdfs.org/sioc/ns#Post
+<http://rdfs.org/sioc/ns#Post> rdf:type owl:Class ;
+                               rdfs:subClassOf <http://rdfs.org/sioc/ns#Item> ,
+                                               <http://xmlns.com/foaf/0.1/Document> ;
+                               rdfs:comment "An article or message that can be posted to a Forum."@en ;
+                               rdfs:isDefinedBy <http://rdfs.org/sioc/ns#> ;
+                               rdfs:label "Post"@en .
+
+
+###  http://rdfs.org/sioc/ns#Space
+<http://rdfs.org/sioc/ns#Space> rdf:type owl:Class .
+
+
+###  http://rdfs.org/sioc/ns#UserAccount
+<http://rdfs.org/sioc/ns#UserAccount> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://xmlns.com/foaf/0.1/OnlineAccount> ;
+                                      rdfs:comment "A user account in an online community site."@en ;
+                                      rdfs:isDefinedBy <http://rdfs.org/sioc/ns#> ;
+                                      rdfs:label "User Account"@en .
+
+
+###  http://sw.cientopolis.org/inmontology#Address
+<http://sw.cientopolis.org/inmontology#Address> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                rdfs:comment "A feature that represents the presence of an address for a real estate."@en ,
+                                                             "Característica que registra que un inmueble tiene una dirección postal. La instancia enlaza con el valor estructurado de la dirección mediante io:hasAddressValue."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Apartment
+<http://sw.cientopolis.org/inmontology#Apartment> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                                  rdfs:comment "A real estate unit configured as an apartment."@en ,
+                                                               "Unidad inmobiliaria configurada como departamento, normalmente una vivienda individual dentro de un edificio o conjunto. Clasifica la unidad ofrecida y no el aviso ni necesariamente el edificio completo."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#BasePrice
+<http://sw.cientopolis.org/inmontology#BasePrice> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Price> ;
+                                                  rdfs:comment "Característica del aviso que representa el precio de venta inicial o de referencia anunciado para un inmueble. Cada registro es una observación de precio; los cambios pueden representarse con instancias distintas y asociarse a sus respectivos tiempos mediante io:hasTime."@es ,
+                                                               "The initial or base selling price of a property."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#Condominium
+<http://sw.cientopolis.org/inmontology#Condominium> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                                    rdfs:comment "A property unit classified as a condominium or horizontal property unit."@en ,
+                                                                 "Inmueble o parcela bajo régimen de propiedad horizontal (PH), incluido el tipo de publicación denominado Lote PH. Esta clase representa la entidad de PH anunciada; io:CondominiumUnit identifica una unidad individual que forma parte de un condominio."@es ;
+                                                    rdfs:label "Lote PH"@es .
+
+
+###  http://sw.cientopolis.org/inmontology#CondominiumUnit
+<http://sw.cientopolis.org/inmontology#CondominiumUnit> rdf:type owl:Class ;
+                                                        rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                                        rdfs:comment "An individual real estate unit within a condominium."@en ,
+                                                                     "Unidad inmobiliaria individual perteneciente a un condominio. Permite distinguir la unidad ofrecida del condominio o lote PH que la contiene."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#CornerLot
+<http://sw.cientopolis.org/inmontology#CornerLot> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                  rdfs:comment "A lot located at the intersection of two or more streets."@en ,
+                                                               "Característica que indica que el lote está ubicado en la esquina o intersección de dos o más calles. Describe una condición del lote y no determina por sí sola su geometría ni su tipo de inmueble."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#CoveredSurface
+<http://sw.cientopolis.org/inmontology#CoveredSurface> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Surface> ;
+                                                       rdfs:comment "Superficie del inmueble que está cubierta. El valor cuantitativo se vincula con io:hasSurfaceValue; debe distinguirse de la superficie descubierta, del terreno y de la superficie total."@es ,
+                                                                    "The portion of a property's surface area that is covered."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#FOT
+<http://sw.cientopolis.org/inmontology#FOT> rdf:type owl:Class ;
+                                            rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                            rdfs:comment "Factor de Ocupación Total: indicador urbanístico que relaciona la superficie total edificable con la superficie del lote. Representa un factor o razón y no una medida de área en sí misma."@es ,
+                                                         "The total floor area ratio (FOT), relating a building's total floor area to its lot area."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#FacadeOrientation
+<http://sw.cientopolis.org/inmontology#FacadeOrientation> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                          rdfs:comment "Orientación de una fachada con respecto a los puntos cardinales. El valor concreto se registra como literal mediante io:hasLiteralValue."@es ,
+                                                                       "The compass orientation of a building facade."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#FacadesAmnt
+<http://sw.cientopolis.org/inmontology#FacadesAmnt> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                    rdfs:comment "Cantidad de frentes o lados del inmueble que dan a la calle, según el significado usado por la fuente de datos. El número se registra como valor literal y no debe interpretarse automáticamente como cantidad de fachadas arquitectónicas."@es ,
+                                                                 "The number of street-facing sides or entrances of a building."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#Farm
+<http://sw.cientopolis.org/inmontology#Farm> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                             rdfs:comment "A rural property used for agricultural or related purposes."@en ,
+                                                          "Inmueble rural, denominado Campo en español, destinado a actividades agrícolas, ganaderas u otros usos rurales relacionados."@es ;
+                                             rdfs:label "Campo"@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Feature
+<http://sw.cientopolis.org/inmontology#Feature> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://www.w3.org/ns/prov#Entity> ;
+                                                rdfs:comment "An aspect of a real estate or listing, including a value and the time at which it was recorded."@en ,
+                                                             "Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#GatedNeighborhood
+<http://sw.cientopolis.org/inmontology#GatedNeighborhood> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Neighborhood> ;
+                                                          rdfs:comment "A residential neighborhood with controlled access, including gated communities and country clubs."@en ,
+                                                                       "Barrio residencial de acceso controlado, como un barrio cerrado o club de campo. Especializa io:Neighborhood y clasifica el barrio, no un inmueble individual."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Hotel
+<http://sw.cientopolis.org/inmontology#Hotel> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                              rdfs:comment "A real estate property intended to provide temporary accommodation to guests."@en ,
+                                                           "Inmueble destinado principalmente a brindar alojamiento temporario a huéspedes. La clase categoriza el inmueble; las condiciones comerciales de una oferta se describen en el aviso."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#House
+<http://sw.cientopolis.org/inmontology#House> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                              rdfs:comment "A residential building intended to serve as a dwelling."@en ,
+                                                           "Edificio residencial concebido para servir como vivienda. Se usa para clasificar la casa ofrecida como inmueble, no una habitación ni una característica residencial aislada."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#IrregularLot
+<http://sw.cientopolis.org/inmontology#IrregularLot> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                     rdfs:comment "A lot whose shape is not rectangular or otherwise regular."@en ,
+                                                                  "Característica que indica que el lote tiene una forma irregular, es decir, no rectangular u otra forma regular esperada. No define por sí sola el contorno exacto; para eso se necesita una geometría."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Land
+<http://sw.cientopolis.org/inmontology#Land> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                             rdfs:comment "A parcel of land offered as real estate."@en ,
+                                                          "Parcela de terreno ofrecida como inmueble."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#LandSurface
+<http://sw.cientopolis.org/inmontology#LandSurface> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Surface> ;
+                                                    rdfs:comment "The surface area of the land associated with a property."@en ,
+                                                                 "Área superficial del terreno o parcela asociada al inmueble. Permite registrar el área del suelo por separado de las superficies cubiertas o construidas."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#ListingFeature
+<http://sw.cientopolis.org/inmontology#ListingFeature> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                       rdfs:comment "A feature that describes a real estate listing rather than the real estate itself."@en ,
+                                                                    "Característica que describe el aviso inmobiliario o sus condiciones de oferta, como el precio, la preventa o la publicación de varios inmuebles. Se diferencia de io:RealEstateFeature, que describe al inmueble mismo."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#LotDimensions
+<http://sw.cientopolis.org/inmontology#LotDimensions> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                      rdfs:comment "Característica que agrupa medidas de los segmentos de frente y profundidad de un lote. Los segmentos se enlazan mediante io:hasFrontSide e io:hasDepthSide; io:dimensionExpression puede conservar la expresión textual original."@es ,
+                                                                   "The measurements of one or more front and depth segments of a lot."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#LotSide
+<http://sw.cientopolis.org/inmontology#LotSide> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                rdfs:comment "A measurable side or boundary segment of a lot."@en ,
+                                                             "Segmento medible de un lado o límite de un lote, por ejemplo un frente o un tramo de profundidad. Su medida se vincula mediante io:hasLength con una especificación cuantitativa."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#MaintenanceFee
+<http://sw.cientopolis.org/inmontology#MaintenanceFee> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Price> ;
+                                                       rdfs:comment "A recurring fee for the maintenance or shared expenses of a property."@en ,
+                                                                    "Característica del aviso que representa un cargo periódico por mantenimiento, expensas o gastos comunes asociados al inmueble ofrecido."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Multioffering
+<http://sw.cientopolis.org/inmontology#Multioffering> rdf:type owl:Class ;
+                                                      rdfs:subClassOf <http://sw.cientopolis.org/inmontology#ListingFeature> ;
+                                                      rdfs:comment "A boolean listing feature indicating that one publication advertises multiple real estate properties."@en ,
+                                                                   "Característica del aviso que indica que una sola publicación anuncia más de un inmueble. No implica que esos inmuebles constituyan una única propiedad ni que compartan titularidad."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Municipality
+<http://sw.cientopolis.org/inmontology#Municipality> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <https://w3id.org/rec/core/Region> ;
+                                                     rdfs:comment "A municipality or partido within a province, represented as a geographic region."@en ,
+                                                                  "Municipio o partido perteneciente a una provincia, representado como región administrativa. Puede usarse para identificar el componente municipal de una dirección postal."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Neighborhood
+<http://sw.cientopolis.org/inmontology#Neighborhood> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <https://w3id.org/rec/core/Region> ;
+                                                     rdfs:comment "A neighborhood represented as a geographic region."@en ,
+                                                                  "Barrio asociado a una dirección o a un inmueble. La clase genérica no presupone que el barrio pertenezca a una categoría especial ni a un registro oficial."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#ParkingLot
+<http://sw.cientopolis.org/inmontology#ParkingLot> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                                   rdfs:comment "A real estate unit intended for parking vehicles."@en ,
+                                                                "Unidad inmobiliaria destinada al estacionamiento de vehículos, por ejemplo una cochera ofrecida como unidad independiente."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#PopularNeighborhood
+<http://sw.cientopolis.org/inmontology#PopularNeighborhood> rdf:type owl:Class ;
+                                                            rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Neighborhood> ;
+                                                            rdfs:comment "A working-class neighborhood listed in Argentina's RENABAP registry."@en ,
+                                                                         "Barrio popular identificado en el Registro Nacional de Barrios Populares (RENABAP) de Argentina. Esta clase expresa esa clasificación y no sustituye la identidad territorial, la dirección ni la geometría del barrio."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#PostalAddress
+<http://sw.cientopolis.org/inmontology#PostalAddress> rdf:type owl:Class ;
+                                                      rdfs:comment "A postal address associated with a real estate or one of its features."@en ,
+                                                                   "Valor estructurado que contiene una dirección postal. io:address guarda el texto de calle y altura, y las propiedades territoriales pueden enlazar provincia, municipio, localidad y barrio cuando se conocen."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#PreSale
+<http://sw.cientopolis.org/inmontology#PreSale> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology#ListingFeature> ;
+                                                rdfs:comment "A boolean listing feature indicating that a property is offered for sale before it is completed, for example while it is under construction."@en ,
+                                                             "Característica del aviso que indica que el inmueble se ofrece antes de estar terminado, por ejemplo mientras está en construcción. No determina por sí sola una fecha de entrega ni el estado físico actual del inmueble."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Price
+<http://sw.cientopolis.org/inmontology#Price> rdf:type owl:Class ;
+                                              rdfs:subClassOf <http://sw.cientopolis.org/inmontology#ListingFeature> ;
+                                              rdfs:comment "A price-related feature associated with a real estate listing."@en ,
+                                                           "Clase base para características de precio asociadas a un aviso. io:hasPriceValue enlaza el dato con una especificación GoodRelations que puede incluir importe y moneda; io:hasTime permite conservar observaciones hechas en momentos diferentes."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#PropertyAge
+<http://sw.cientopolis.org/inmontology#PropertyAge> rdf:type owl:Class ;
+                                                    rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                    rdfs:comment "Antigüedad declarada del inmueble. Un valor cero indica que la propiedad es nueva."@es ,
+                                                                 "The age of a property; a value of zero indicates that it is newly built."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#Province
+<http://sw.cientopolis.org/inmontology#Province> rdf:type owl:Class ;
+                                                 rdfs:subClassOf <https://w3id.org/rec/core/Region> ;
+                                                 rdfs:comment "A province represented as an administrative and geographic region."@en ,
+                                                              "Provincia representada como región administrativa y geográfica. Puede utilizarse para identificar la provincia de una dirección postal."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#RealEstateFeature
+<http://sw.cientopolis.org/inmontology#RealEstateFeature> rdf:type owl:Class ;
+                                                          rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Feature> ;
+                                                          rdfs:comment "A feature that describes the real estate itself."@en ,
+                                                                       "Característica cuyo sujeto es el inmueble, como su dirección, superficie, antigüedad, orientación o condición del lote. Se enlaza con rec:RealEstate mediante io:hasRealEstateFeature."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Store
+<http://sw.cientopolis.org/inmontology#Store> rdf:type owl:Class ;
+                                              rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                              rdfs:comment "A commercial premises offered as real estate."@en ,
+                                                           "Local o unidad de uso comercial ofrecida como inmueble. La clase identifica el tipo de propiedad, no la actividad comercial que eventualmente funcione allí."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Surface
+<http://sw.cientopolis.org/inmontology#Surface> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                rdfs:comment "A feature that represents a surface area of real estate."@en ,
+                                                             "Clase base para una característica que representa un área superficial de un inmueble. Sus subclases indican qué área se mide y io:hasSurfaceValue enlaza la medida y su unidad."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#SwimmingPool
+<http://sw.cientopolis.org/inmontology#SwimmingPool> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                     rdfs:comment "A feature indicating whether a property has its own swimming pool."@en ,
+                                                                  "Característica que expresa si el inmueble dispone de piscina propia. La clase identifica el atributo; el estado concreto se representa con el valor de la característica."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#TotalSurface
+<http://sw.cientopolis.org/inmontology#TotalSurface> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Surface> ;
+                                                     rdfs:comment "Superficie total informada para un inmueble. El alcance de total depende de la fuente de datos; no debe suponerse que equivale a la suma de áreas cubierta y descubierta salvo que la fuente lo establezca."@es ,
+                                                                  "The total surface area associated with a property."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#Town
+<http://sw.cientopolis.org/inmontology#Town> rdf:type owl:Class ;
+                                             rdfs:subClassOf <https://w3id.org/rec/core/Region> ;
+                                             rdfs:comment "A locality or municipal subdivision, such as a delegation, within a municipality."@en ,
+                                                          "Localidad o subdivisión de un municipio, como una delegación, representada como región. Puede identificar el componente de localidad de una dirección postal."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#UncoveredSurface
+<http://sw.cientopolis.org/inmontology#UncoveredSurface> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://sw.cientopolis.org/inmontology#Surface> ;
+                                                         rdfs:comment "Superficie no cubierta asociada al inmueble, por ejemplo un patio o terraza descubierta cuando la fuente la contabiliza como tal."@es ,
+                                                                      "The portion of a property's surface area that is not covered."@en .
+
+
+###  http://sw.cientopolis.org/inmontology#UndividedLot
+<http://sw.cientopolis.org/inmontology#UndividedLot> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology#RealEstateFeature> ;
+                                                     rdfs:comment "A lot that cannot be subdivided for sale."@en ,
+                                                                  "Característica que indica que el lote se ofrece como indivisible y no puede subdividirse para su venta. Describe una condición del lote, no su forma geométrica."@es .
+
+
+###  http://sw.cientopolis.org/inmontology#Warehouse
+<http://sw.cientopolis.org/inmontology#Warehouse> rdf:type owl:Class ;
+                                                  rdfs:subClassOf <https://w3id.org/rec/core/RealEstate> ;
+                                                  rdfs:comment "A building intended primarily for storage or industrial use."@en ,
+                                                               "Edificio cuyo uso principal es el almacenamiento o una actividad industrial."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/rail#RailwayFeature
+<http://sw.cientopolis.org/inmontology/rail#RailwayFeature> rdf:type owl:Class ;
+                                                            rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Feature> ;
+                                                            rdfs:comment "A geographically represented railway entity, such as a station or railway line."@en ,
+                                                                         "Entidad ferroviaria con representación geográfica, como una estación o una línea. Especializa geo:Feature y sirve de clase base para los elementos del módulo ferroviario."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/rail#RailwayLine
+<http://sw.cientopolis.org/inmontology/rail#RailwayLine> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://sw.cientopolis.org/inmontology/rail#RailwayFeature> ;
+                                                         rdfs:comment "A railway route represented as a geographic feature."@en ,
+                                                                      "Línea o recorrido ferroviario representado como entidad geográfica. Especializa rail:RailwayFeature."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/rail#Station
+<http://sw.cientopolis.org/inmontology/rail#Station> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/rail#RailwayFeature> ;
+                                                     rdfs:comment "A railway station represented as a geographic feature."@en ,
+                                                                  "Estación ferroviaria representada como entidad geográfica. Especializa rail:RailwayFeature."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Department
+<http://sw.cientopolis.org/inmontology/ter#Department> rdf:type owl:Class ;
+                                                       rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                       rdfs:comment "An administrative subdivision of a province; in Buenos Aires Province, this corresponds to a partido."@en ,
+                                                                    "Subdivisión administrativa de una provincia; en la provincia de Buenos Aires corresponde a un partido. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood
+<http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood> rdf:type owl:Class ;
+                                                              rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Neighborhood> ;
+                                                              rdfs:comment "A residential neighborhood with controlled access, including gated communities and country clubs."@en ,
+                                                                           "Barrio residencial de acceso controlado, incluidos barrios cerrados y clubes de campo, representado como región geográfica. Especializa ter:Neighborhood."@es ;
+                                                              rdfs:label "Barrio cerrado"@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Locality
+<http://sw.cientopolis.org/inmontology/ter#Locality> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                     rdfs:comment "A locality represented as a geographic and administrative region."@en ,
+                                                                  "Localidad representada como región geográfica y administrativa del conjunto de datos. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Neighborhood
+<http://sw.cientopolis.org/inmontology/ter#Neighborhood> rdf:type owl:Class ;
+                                                         rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                         rdfs:comment "A neighborhood represented as a geographic region."@en ,
+                                                                      "Barrio representado como región geográfica, con posibilidad de asociarle una geometría. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood
+<http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Neighborhood> ;
+                                                                rdfs:comment "A working-class neighborhood listed in Argentina's RENABAP registry."@en ,
+                                                                             "Barrio popular incluido en el registro RENABAP de Argentina y representado como región geográfica. Especializa ter:Neighborhood."@es ;
+                                                                rdfs:label "Barrio popular"@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Province
+<http://sw.cientopolis.org/inmontology/ter#Province> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://sw.cientopolis.org/inmontology/ter#Region> ;
+                                                     rdfs:comment "A province represented as an administrative and geographic region."@en ,
+                                                                  "Provincia modelada como entidad geográfica y administrativa. Especializa ter:Region."@es .
+
+
+###  http://sw.cientopolis.org/inmontology/ter#Region
+<http://sw.cientopolis.org/inmontology/ter#Region> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <http://www.opengis.net/ont/geosparql#Feature> ,
+                                                                   <https://w3id.org/rec/core/Region> ;
+                                                   rdfs:comment "A canonical geographic or administrative entity in the dataset."@en ,
+                                                                "Entidad geográfica o administrativa canónica del conjunto de datos. Especializa tanto geo:Feature como rec:Region, por lo que puede representarse geográficamente y ubicarse dentro de otra región."@es .
+
+
+###  http://sw.cientopolis.org/pronto#RealEstateListing
+<http://sw.cientopolis.org/pronto#RealEstateListing> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://purl.org/goodrelations/v1#Offering> ,
+                                                                     <http://rdfs.org/sioc/ns#Post> ;
+                                                     rdfs:comment "A public advertisement of some real estate."@en .
+
+
+###  http://sw.cientopolis.org/pronto#SizeSpecification
+<http://sw.cientopolis.org/pronto#SizeSpecification> rdf:type owl:Class ;
+                                                     rdfs:subClassOf <http://purl.org/goodrelations/v1#QuantitativeValue> ;
+                                                     rdfs:comment "A unit price specification is a conceptual entity that specifies the size of a given rec:Space. A space may be linked to multiple size specifications that specify alternative sizes for different types of measurements (e.g. total or covered surface)."@en .
+
+
+###  http://www.opengis.net/ont/geosparql#Feature
+<http://www.opengis.net/ont/geosparql#Feature> rdf:type owl:Class ;
+                                               rdfs:subClassOf <http://www.opengis.net/ont/geosparql#SpatialObject> ;
+                                               owl:disjointWith <http://www.opengis.net/ont/geosparql#Geometry> ;
+                                               <http://purl.org/dc/elements/1.1/contributor> "Matthew Perry" ;
+                                               <http://purl.org/dc/elements/1.1/creator> "OGC GeoSPARQL 1.0 Standard Working Group" ;
+                                               <http://purl.org/dc/elements/1.1/date> "2011-06-16"^^xsd:date ;
+                                               <http://purl.org/dc/elements/1.1/description> """
+      This class represents the top-level feature type. This class is 
+      equivalent to GFI_Feature defined in ISO 19156:2011, and it is 
+      superclass of all feature types.
+    """@en ;
+                                               rdfs:comment """
+      This class represents the top-level feature type. This class is 
+      equivalent to GFI_Feature defined in ISO 19156:2011, and it is 
+      superclass of all feature types.
+    """@en ;
+                                               rdfs:isDefinedBy <http://www.opengis.net/ont/geosparql> ,
+                                                                <http://www.opengis.net/spec/geosparql/1.0> ;
+                                               rdfs:label "Feature"@en ;
+                                               <http://www.w3.org/2004/02/skos/core#definition> """
+      This class represents the top-level feature type. This class is 
+      equivalent to GFI_Feature defined in ISO 19156:2011, and it is 
+      superclass of all feature types.
+    """@en ;
+                                               <http://www.w3.org/2004/02/skos/core#prefLabel> "Feature"@en .
+
+
+###  http://www.opengis.net/ont/geosparql#Geometry
+<http://www.opengis.net/ont/geosparql#Geometry> rdf:type owl:Class ;
+                                                rdfs:subClassOf <http://www.opengis.net/ont/geosparql#SpatialObject> .
+
+
+###  http://www.opengis.net/ont/geosparql#SpatialObject
+<http://www.opengis.net/ont/geosparql#SpatialObject> rdf:type owl:Class .
+
+
+###  http://www.w3.org/2006/time#Instant
+<http://www.w3.org/2006/time#Instant> rdf:type owl:Class ;
+                                      rdfs:subClassOf <http://www.w3.org/2006/time#TemporalEntity> .
+
+
+###  http://www.w3.org/2006/time#TemporalEntity
+<http://www.w3.org/2006/time#TemporalEntity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Agent
+<http://www.w3.org/ns/prov#Agent> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Entity
+<http://www.w3.org/ns/prov#Entity> rdf:type owl:Class .
+
+
+###  http://www.w3.org/ns/prov#Person
+<http://www.w3.org/ns/prov#Person> rdf:type owl:Class ;
+                                   rdfs:subClassOf <http://www.w3.org/ns/prov#Agent> .
+
+
+###  http://www.w3.org/ns/prov#SoftwareAgent
+<http://www.w3.org/ns/prov#SoftwareAgent> rdf:type owl:Class ;
+                                          rdfs:subClassOf <http://www.w3.org/ns/prov#Agent> .
+
+
+###  http://xmlns.com/foaf/0.1/Document
+<http://xmlns.com/foaf/0.1/Document> rdf:type owl:Class .
+
+
+###  http://xmlns.com/foaf/0.1/OnlineAccount
+<http://xmlns.com/foaf/0.1/OnlineAccount> rdf:type owl:Class .
+
+
+###  https://w3id.org/rec/core/Collection
+<https://w3id.org/rec/core/Collection> rdf:type owl:Class .
+
+
+###  https://w3id.org/rec/core/RealEstate
+<https://w3id.org/rec/core/RealEstate> rdf:type owl:Class ;
+                                       rdfs:subClassOf <https://w3id.org/rec/core/SpaceCollection> ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <https://w3id.org/rec/core/includes> ;
+                                                         owl:someValuesFrom <https://w3id.org/rec/core/Space>
+                                                       ] ,
+                                                       [ rdf:type owl:Restriction ;
+                                                         owl:onProperty <https://w3id.org/rec/core/includes> ;
+                                                         owl:allValuesFrom <https://w3id.org/rec/core/Space>
+                                                       ] ;
+                                       rdfs:comment "The legal/administrative representation of some lands and/or buildings."@en ;
+                                       rdfs:label "Real estate"@en ;
+                                       <https://karlhammar.com/owl2oas/o2o.owl#endpoint> "realestate" ;
+                                       <https://karlhammar.com/owl2oas/o2o.owl#included> "true"^^xsd:boolean .
+
+
+###  https://w3id.org/rec/core/Region
+<https://w3id.org/rec/core/Region> rdf:type owl:Class ;
+                                   rdfs:subClassOf <https://w3id.org/rec/core/Space> ;
+                                   rdfs:comment "An administrative geospatial unit larger than the individual real estate. For instance, \"Lombary\", \"North America\", \"The Back Bay\", \"Elnätsområde Syd\", etc."@en ;
+                                   rdfs:label "Region"@en .
+
+
+###  https://w3id.org/rec/core/Space
+<https://w3id.org/rec/core/Space> rdf:type owl:Class .
+
+
+###  https://w3id.org/rec/core/SpaceCollection
+<https://w3id.org/rec/core/SpaceCollection> rdf:type owl:Class ;
+                                            rdfs:subClassOf <https://w3id.org/rec/core/Collection> .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.opengis.net/def/uom/OGC/1.0/metre
+<http://www.opengis.net/def/uom/OGC/1.0/metre> rdf:type owl:NamedIndividual .
+
+
+###  Generated by the OWL API (version 5.1.18) https://github.com/owlcs/owlapi/

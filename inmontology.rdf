@@ -70,7 +70,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#FacadeOrientation">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:comment xml:lang="es">Orientación de una fachada con respecto a los puntos cardinales u otra convención de orientación usada por la fuente. El valor concreto se registra como literal mediante io:hasLiteralValue.</rdfs:comment>
+    <rdfs:comment xml:lang="es">Orientación de una fachada con respecto a los puntos cardinales. El valor concreto se registra como literal mediante io:hasLiteralValue.</rdfs:comment>
     <rdfs:comment xml:lang="en">The compass orientation of a building facade.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://sw.cientopolis.org/inmontology#RealEstateFeature"/>
   </rdf:Description>
@@ -128,7 +128,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#MaintenanceFee">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:comment xml:lang="es">Característica del aviso que representa un cargo periódico por mantenimiento, expensas o gastos comunes asociados al inmueble ofrecido. La clase no especifica la periodicidad ni el importe; estos deben registrarse en el valor correspondiente y, si se conoce, en otros datos.</rdfs:comment>
+    <rdfs:comment xml:lang="es">Característica del aviso que representa un cargo periódico por mantenimiento, expensas o gastos comunes asociados al inmueble ofrecido.</rdfs:comment>
     <rdfs:comment xml:lang="en">A recurring fee for the maintenance or shared expenses of a property.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://sw.cientopolis.org/inmontology#Price"/>
   </rdf:Description>
@@ -239,8 +239,9 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#Feature">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:comment xml:lang="es">Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo; como prov:Entity, también admite relaciones de procedencia.</rdfs:comment>
+    <rdfs:comment xml:lang="es">Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo.</rdfs:comment>
     <rdfs:comment xml:lang="en">An aspect of a real estate or listing, including a value and the time at which it was recorded.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#GatedNeighborhood">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
@@ -268,7 +269,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#Land">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:comment xml:lang="es">Parcela de terreno ofrecida como inmueble. La clase no afirma que la parcela esté vacía ni que carezca de construcciones.</rdfs:comment>
+    <rdfs:comment xml:lang="es">Parcela de terreno ofrecida como inmueble.</rdfs:comment>
     <rdfs:comment xml:lang="en">A parcel of land offered as real estate.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="https://w3id.org/rec/core/RealEstate"/>
   </rdf:Description>
@@ -342,7 +343,7 @@
   </rdf:Description>
   <rdf:Description rdf:about="http://sw.cientopolis.org/inmontology#PropertyAge">
     <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
-    <rdfs:comment xml:lang="es">Antigüedad declarada del inmueble. Un valor cero indica que la propiedad es nueva; la unidad de medida y la fecha de referencia dependen de la fuente si no se expresan por separado.</rdfs:comment>
+    <rdfs:comment xml:lang="es">Antigüedad declarada del inmueble. Un valor cero indica que la propiedad es nueva.</rdfs:comment>
     <rdfs:comment xml:lang="en">The age of a property; a value of zero indicates that it is newly built.</rdfs:comment>
     <rdfs:subClassOf rdf:resource="http://sw.cientopolis.org/inmontology#RealEstateFeature"/>
   </rdf:Description>

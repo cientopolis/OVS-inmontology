@@ -1,0 +1,3064 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "es", "undefined" ],
+    "baseIris" : [ "http://www.w3.org/1999/02/22-rdf-syntax-ns", "http://sw.cientopolis.org/inmontology", "http://purl.org/goodrelations/v1", "http://sw.cientopolis.org/inmontology/ter", "http://www.w3.org/2001/XMLSchema", "https://w3id.org/rec/core", "http://sw.cientopolis.org/inmontology/rail", "http://www.w3.org/2000/01/rdf-schema", "http://sw.cientopolis.org/pronto", "http://www.w3.org/ns/prov", "http://purl.org/dc/terms", "http://xmlns.com/foaf/0.1", "http://rdfs.org/sioc/ns", "http://www.w3.org/2006/time", "http://www.opengis.net/ont/geosparql" ],
+    "prefixList" : {
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pronto" : "http://sw.cientopolis.org/pronto#",
+      "gr" : "http://purl.org/goodrelations/v1#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "ter" : "http://sw.cientopolis.org/inmontology/ter#",
+      "uom" : "http://www.opengis.net/def/uom/OGC/1.0/",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "io" : "http://sw.cientopolis.org/inmontology#",
+      "sioc" : "http://rdfs.org/sioc/ns#",
+      "ofn" : "http://www.ontotext.com/sparql/functions/",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "geo" : "http://www.opengis.net/ont/geosparql#",
+      "time" : "http://www.w3.org/2006/time#",
+      "dc" : "http://purl.org/dc/elements/1.1/",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "rail" : "http://sw.cientopolis.org/inmontology/rail#",
+      "ns1" : "https://karlhammar.com/owl2oas/o2o.owl#",
+      "foaf" : "http://xmlns.com/foaf/0.1/",
+      "geof" : "http://www.opengis.net/def/function/geosparql/",
+      "rec" : "https://w3id.org/rec/core/"
+    },
+    "iri" : "http://sw.cientopolis.org/inmontology/",
+    "labels" : {
+      "en" : "inmontology spatial module"
+    },
+    "comments" : {
+      "en" : "An ontology for representing real estate listings, properties and their features, geographic and administrative regions, and railway entities in the project datasets."
+    },
+    "other" : {
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "io",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "http://sw.cientopolis.org/inmontology#",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "0",
+    "type" : "owl:Class"
+  }, {
+    "id" : "2",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  }, {
+    "id" : "11",
+    "type" : "owl:Class"
+  }, {
+    "id" : "15",
+    "type" : "owl:Class"
+  }, {
+    "id" : "26",
+    "type" : "owl:Class"
+  }, {
+    "id" : "36",
+    "type" : "owl:Class"
+  }, {
+    "id" : "27",
+    "type" : "owl:Class"
+  }, {
+    "id" : "41",
+    "type" : "owl:Class"
+  }, {
+    "id" : "20",
+    "type" : "owl:Class"
+  }, {
+    "id" : "42",
+    "type" : "owl:Class"
+  }, {
+    "id" : "5",
+    "type" : "owl:Class"
+  }, {
+    "id" : "39",
+    "type" : "owl:Class"
+  }, {
+    "id" : "50",
+    "type" : "owl:Class"
+  }, {
+    "id" : "51",
+    "type" : "owl:Class"
+  }, {
+    "id" : "55",
+    "type" : "owl:Class"
+  }, {
+    "id" : "56",
+    "type" : "owl:Class"
+  }, {
+    "id" : "58",
+    "type" : "owl:Class"
+  }, {
+    "id" : "45",
+    "type" : "owl:Class"
+  }, {
+    "id" : "61",
+    "type" : "owl:Class"
+  }, {
+    "id" : "62",
+    "type" : "owl:Class"
+  }, {
+    "id" : "19",
+    "type" : "owl:Class"
+  }, {
+    "id" : "18",
+    "type" : "owl:Class"
+  }, {
+    "id" : "71",
+    "type" : "owl:Class"
+  }, {
+    "id" : "68",
+    "type" : "owl:Class"
+  }, {
+    "id" : "73",
+    "type" : "owl:Class"
+  }, {
+    "id" : "74",
+    "type" : "owl:Class"
+  }, {
+    "id" : "52",
+    "type" : "owl:Class"
+  }, {
+    "id" : "13",
+    "type" : "owl:Class"
+  }, {
+    "id" : "77",
+    "type" : "owl:Class"
+  }, {
+    "id" : "72",
+    "type" : "owl:Class"
+  }, {
+    "id" : "44",
+    "type" : "owl:Class"
+  }, {
+    "id" : "75",
+    "type" : "owl:Class"
+  }, {
+    "id" : "1",
+    "type" : "owl:Class"
+  }, {
+    "id" : "82",
+    "type" : "owl:Class"
+  }, {
+    "id" : "86",
+    "type" : "owl:Class"
+  }, {
+    "id" : "32",
+    "type" : "owl:Class"
+  }, {
+    "id" : "66",
+    "type" : "owl:Class"
+  }, {
+    "id" : "76",
+    "type" : "owl:Class"
+  }, {
+    "id" : "17",
+    "type" : "owl:Class"
+  }, {
+    "id" : "98",
+    "type" : "owl:Class"
+  }, {
+    "id" : "46",
+    "type" : "owl:Class"
+  }, {
+    "id" : "24",
+    "type" : "owl:Class"
+  }, {
+    "id" : "70",
+    "type" : "owl:Class"
+  }, {
+    "id" : "23",
+    "type" : "owl:Class"
+  }, {
+    "id" : "92",
+    "type" : "owl:Class"
+  }, {
+    "id" : "10",
+    "type" : "owl:Class"
+  }, {
+    "id" : "43",
+    "type" : "owl:Class"
+  }, {
+    "id" : "109",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "35",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "112",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "113",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "114",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "29",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "105",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "102",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "119",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "84",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "60",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "49",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "48",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "80",
+    "type" : "owl:Class"
+  }, {
+    "id" : "116",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "64",
+    "type" : "rdfs:Literal"
+  }, {
+    "id" : "37",
+    "type" : "owl:Class"
+  }, {
+    "id" : "118",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "122",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "93",
+    "type" : "owl:Class"
+  }, {
+    "id" : "120",
+    "type" : "owl:Class"
+  }, {
+    "id" : "78",
+    "type" : "owl:Class"
+  }, {
+    "id" : "21",
+    "type" : "owl:Class"
+  }, {
+    "id" : "132",
+    "type" : "owl:Class"
+  }, {
+    "id" : "141",
+    "type" : "owl:Class"
+  }, {
+    "id" : "34",
+    "type" : "owl:Class"
+  }, {
+    "id" : "81",
+    "type" : "owl:Class"
+  }, {
+    "id" : "127",
+    "type" : "owl:Class"
+  }, {
+    "id" : "157",
+    "type" : "owl:Class"
+  }, {
+    "id" : "67",
+    "type" : "owl:Class"
+  }, {
+    "id" : "100",
+    "type" : "owl:Class"
+  }, {
+    "id" : "40",
+    "type" : "owl:Class"
+  }, {
+    "id" : "175",
+    "type" : "owl:Class"
+  }, {
+    "id" : "57",
+    "type" : "owl:Class"
+  }, {
+    "id" : "95",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "25",
+    "type" : "owl:Class"
+  }, {
+    "id" : "185",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "90",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "97",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "103",
+    "type" : "owl:Class"
+  }, {
+    "id" : "79",
+    "type" : "owl:Class"
+  }, {
+    "id" : "128",
+    "type" : "owl:Class"
+  }, {
+    "id" : "121",
+    "type" : "owl:Class"
+  }, {
+    "id" : "87",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "89",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://sw.cientopolis.org/inmontology/rail#RailwayLine",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/rail",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "RailwayLine"
+    },
+    "comment" : {
+      "en" : "A railway route represented as a geographic feature.",
+      "es" : "Línea o recorrido ferroviario representado como entidad geográfica. Especializa rail:RailwayFeature."
+    },
+    "id" : "0",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#CornerLot",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CornerLot"
+    },
+    "comment" : {
+      "en" : "A lot located at the intersection of two or more streets.",
+      "es" : "Característica que indica que el lote está ubicado en la esquina o intersección de dos o más calles. Describe una condición del lote y no determina por sí sola su geometría ni su tipo de inmueble."
+    },
+    "attributes" : [ "external" ],
+    "id" : "2",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Feature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Feature"
+    },
+    "subClasses" : [ "3", "11" ],
+    "comment" : {
+      "en" : "An aspect of a real estate or listing, including a value and the time at which it was recorded.",
+      "es" : "Clase base para un dato descriptivo asociado a un inmueble o a un aviso, por ejemplo una superficie, precio o antigüedad. Cada instancia representa una afirmación concreta y puede asociarse con un valor y un tiempo."
+    },
+    "attributes" : [ "external" ],
+    "id" : "9",
+    "superClasses" : [ "10" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Condominium",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Condominium",
+      "es" : "Lote PH"
+    },
+    "comment" : {
+      "en" : "A property unit classified as a condominium or horizontal property unit.",
+      "es" : "Inmueble o parcela bajo régimen de propiedad horizontal (PH), incluido el tipo de publicación denominado Lote PH. Esta clase representa la entidad de PH anunciada; io:CondominiumUnit identifica una unidad individual que forma parte de un condominio."
+    },
+    "attributes" : [ "external" ],
+    "id" : "12",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#ListingFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ListingFeature"
+    },
+    "subClasses" : [ "17", "18", "19" ],
+    "comment" : {
+      "en" : "A feature that describes a real estate listing rather than the real estate itself.",
+      "es" : "Característica que describe el aviso inmobiliario o sus condiciones de oferta, como el precio, la preventa o la publicación de varios inmuebles. Se diferencia de io:RealEstateFeature, que describe al inmueble mismo."
+    },
+    "attributes" : [ "external" ],
+    "id" : "11",
+    "superClasses" : [ "9" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#Region",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Region"
+    },
+    "subClasses" : [ "22", "23", "24", "25" ],
+    "comment" : {
+      "en" : "A canonical geographic or administrative entity in the dataset.",
+      "es" : "Entidad geográfica o administrativa canónica del conjunto de datos. Especializa tanto geo:Feature como rec:Region, por lo que puede representarse geográficamente y ubicarse dentro de otra región."
+    },
+    "id" : "15",
+    "superClasses" : [ "20", "21" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Person",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "component" : [ {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "agents-responsibility",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ],
+      "dm" : [ {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "Person agents are people.",
+        "type" : "label"
+      } ],
+      "category" : [ {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "expanded",
+        "type" : "label"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Person",
+      "undefined" : "Person"
+    },
+    "attributes" : [ "external" ],
+    "id" : "26",
+    "superClasses" : [ "27" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#UndividedLot",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "UndividedLot"
+    },
+    "comment" : {
+      "en" : "A lot that cannot be subdivided for sale.",
+      "es" : "Característica que indica que el lote se ofrece como indivisible y no puede subdividirse para su venta. Describe una condición del lote, no su forma geométrica."
+    },
+    "attributes" : [ "external" ],
+    "id" : "36",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Agent",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "component" : [ {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "agents-responsibility",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ],
+      "dm" : [ {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity. ",
+        "type" : "label"
+      } ],
+      "category" : [ {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "starting-point",
+        "type" : "label"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Agent",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Agent",
+      "undefined" : "Agent"
+    },
+    "subClasses" : [ "26", "37" ],
+    "attributes" : [ "external" ],
+    "id" : "27"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Surface",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Surface"
+    },
+    "subClasses" : [ "42", "43", "44", "45" ],
+    "comment" : {
+      "en" : "A feature that represents a surface area of real estate.",
+      "es" : "Clase base para una característica que representa un área superficial de un inmueble. Sus subclases indican qué área se mide y io:hasSurfaceValue enlaza la medida y su unidad."
+    },
+    "attributes" : [ "external" ],
+    "id" : "41",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#Feature",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "instances" : 0,
+    "description" : {
+      "en" : "\r\n      This class represents the top-level feature type. This class is \r\n      equivalent to GFI_Feature defined in ISO 19156:2011, and it is \r\n      superclass of all feature types.\r\n    "
+    },
+    "annotations" : {
+      "date" : [ {
+        "identifier" : "date",
+        "language" : "undefined",
+        "value" : "2011-06-16",
+        "type" : "label"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "OGC GeoSPARQL 1.0 Standard Working Group",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.opengis.net/spec/geosparql/1.0",
+        "type" : "iri"
+      }, {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.opengis.net/ont/geosparql",
+        "type" : "iri"
+      } ],
+      "contributor" : [ {
+        "identifier" : "contributor",
+        "language" : "undefined",
+        "value" : "Matthew Perry",
+        "type" : "label"
+      } ],
+      "prefLabel" : [ {
+        "identifier" : "prefLabel",
+        "language" : "en",
+        "value" : "Feature",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "\r\n      This class represents the top-level feature type. This class is \r\n      equivalent to GFI_Feature defined in ISO 19156:2011, and it is \r\n      superclass of all feature types.\r\n    ",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Feature",
+      "en" : "Feature"
+    },
+    "subClasses" : [ "1", "15" ],
+    "comment" : {
+      "en" : "\r\n      This class represents the top-level feature type. This class is \r\n      equivalent to GFI_Feature defined in ISO 19156:2011, and it is \r\n      superclass of all feature types.\r\n    "
+    },
+    "attributes" : [ "external" ],
+    "id" : "20",
+    "superClasses" : [ "46" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#LandSurface",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LandSurface"
+    },
+    "comment" : {
+      "en" : "The surface area of the land associated with a property.",
+      "es" : "Área superficial del terreno o parcela asociada al inmueble. Permite registrar el área del suelo por separado de las superficies cubiertas o construidas."
+    },
+    "attributes" : [ "external" ],
+    "id" : "42",
+    "superClasses" : [ "41" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#LotDimensions",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LotDimensions"
+    },
+    "comment" : {
+      "en" : "The measurements of one or more front and depth segments of a lot.",
+      "es" : "Característica que agrupa medidas de los segmentos de frente y profundidad de un lote. Los segmentos se enlazan mediante io:hasFrontSide e io:hasDepthSide; io:dimensionExpression puede conservar la expresión textual original."
+    },
+    "attributes" : [ "external" ],
+    "id" : "5",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#PostalAddress",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PostalAddress"
+    },
+    "comment" : {
+      "en" : "A postal address associated with a real estate or one of its features.",
+      "es" : "Valor estructurado que contiene una dirección postal. io:address guarda el texto de calle y altura, y las propiedades territoriales pueden enlazar provincia, municipio, localidad y barrio cuando se conocen."
+    },
+    "attributes" : [ "external" ],
+    "id" : "39"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Warehouse",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Warehouse"
+    },
+    "comment" : {
+      "en" : "A building intended primarily for storage or industrial use.",
+      "es" : "Edificio cuyo uso principal es el almacenamiento o una actividad industrial."
+    },
+    "attributes" : [ "external" ],
+    "id" : "50",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/pronto#SizeSpecification",
+    "baseIri" : "http://sw.cientopolis.org/pronto",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SizeSpecification"
+    },
+    "comment" : {
+      "en" : "A unit price specification is a conceptual entity that specifies the size of a given rec:Space. A space may be linked to multiple size specifications that specify alternative sizes for different types of measurements (e.g. total or covered surface)."
+    },
+    "attributes" : [ "external" ],
+    "id" : "51",
+    "superClasses" : [ "52" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#IrregularLot",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "IrregularLot"
+    },
+    "comment" : {
+      "en" : "A lot whose shape is not rectangular or otherwise regular.",
+      "es" : "Característica que indica que el lote tiene una forma irregular, es decir, no rectangular u otra forma regular esperada. No define por sí sola el contorno exacto; para eso se necesita una geometría."
+    },
+    "attributes" : [ "external" ],
+    "id" : "55",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "https://w3id.org/rec/core/Collection",
+    "baseIri" : "https://w3id.org/rec/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Collection"
+    },
+    "subClasses" : [ "57" ],
+    "attributes" : [ "external" ],
+    "id" : "56"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Land",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Land"
+    },
+    "comment" : {
+      "en" : "A parcel of land offered as real estate.",
+      "es" : "Parcela de terreno ofrecida como inmueble."
+    },
+    "attributes" : [ "external" ],
+    "id" : "58",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#UncoveredSurface",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "UncoveredSurface"
+    },
+    "comment" : {
+      "en" : "The portion of a property's surface area that is not covered.",
+      "es" : "Superficie no cubierta asociada al inmueble, por ejemplo un patio o terraza descubierta cuando la fuente la contabiliza como tal."
+    },
+    "attributes" : [ "external" ],
+    "id" : "45",
+    "superClasses" : [ "41" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#PropertyAge",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PropertyAge"
+    },
+    "comment" : {
+      "en" : "The age of a property; a value of zero indicates that it is newly built.",
+      "es" : "Antigüedad declarada del inmueble. Un valor cero indica que la propiedad es nueva."
+    },
+    "attributes" : [ "external" ],
+    "id" : "61",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "https://w3id.org/rec/core/Space",
+    "baseIri" : "https://w3id.org/rec/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Space"
+    },
+    "subClasses" : [ "21" ],
+    "attributes" : [ "external" ],
+    "id" : "62"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Price",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Price"
+    },
+    "subClasses" : [ "67", "68" ],
+    "comment" : {
+      "en" : "A price-related feature associated with a real estate listing.",
+      "es" : "Clase base para características de precio asociadas a un aviso. io:hasPriceValue enlaza el dato con una especificación GoodRelations que puede incluir importe y moneda; io:hasTime permite conservar observaciones hechas en momentos diferentes."
+    },
+    "attributes" : [ "external" ],
+    "id" : "19",
+    "superClasses" : [ "11" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Multioffering",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Multioffering"
+    },
+    "comment" : {
+      "en" : "A boolean listing feature indicating that one publication advertises multiple real estate properties.",
+      "es" : "Característica del aviso que indica que una sola publicación anuncia más de un inmueble. No implica que esos inmuebles constituyan una única propiedad ni que compartan titularidad."
+    },
+    "attributes" : [ "external" ],
+    "id" : "18",
+    "superClasses" : [ "11" ]
+  }, {
+    "iri" : "http://xmlns.com/foaf/0.1/OnlineAccount",
+    "baseIri" : "http://xmlns.com/foaf/0.1",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "OnlineAccount"
+    },
+    "subClasses" : [ "72" ],
+    "attributes" : [ "external" ],
+    "id" : "71"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#BasePrice",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "BasePrice"
+    },
+    "comment" : {
+      "en" : "The initial or base selling price of a property.",
+      "es" : "Característica del aviso que representa el precio de venta inicial o de referencia anunciado para un inmueble. Cada registro es una observación de precio; los cambios pueden representarse con instancias distintas y asociarse a sus respectivos tiempos mediante io:hasTime."
+    },
+    "attributes" : [ "external" ],
+    "id" : "68",
+    "superClasses" : [ "19" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Hotel",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Hotel"
+    },
+    "comment" : {
+      "en" : "A real estate property intended to provide temporary accommodation to guests.",
+      "es" : "Inmueble destinado principalmente a brindar alojamiento temporario a huéspedes. La clase categoriza el inmueble; las condiciones comerciales de una oferta se describen en el aviso."
+    },
+    "attributes" : [ "external" ],
+    "id" : "73",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#FacadesAmnt",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "FacadesAmnt"
+    },
+    "comment" : {
+      "en" : "The number of street-facing sides or entrances of a building.",
+      "es" : "Cantidad de frentes o lados del inmueble que dan a la calle, según el significado usado por la fuente de datos. El número se registra como valor literal y no debe interpretarse automáticamente como cantidad de fachadas arquitectónicas."
+    },
+    "attributes" : [ "external" ],
+    "id" : "74",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#QuantitativeValue",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://purl.org/goodrelations/v1",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "QuantitativeValue",
+      "en" : "Quantitative value"
+    },
+    "subClasses" : [ "51" ],
+    "comment" : {
+      "en" : "A quantitative value is a numerical interval that represents the range of a certain gr:quantitativeProductOrServiceProperty in terms of the lower and upper bounds for a particular gr:ProductOrService. It is to be interpreted in combination with the respective unit of measurement. Most quantitative values are intervals even if they are in practice often treated as a single point value.\r\n\t\r\nExample: a weight between 10 and 25 kilogramms, a length between 10 and 15 milimeters.\r\n\r\nCompatibility with schema.org: This class is equivalent to http://schema.org/Quantity."
+    },
+    "attributes" : [ "external" ],
+    "id" : "52"
+  }, {
+    "iri" : "https://w3id.org/rec/core/RealEstate",
+    "baseIri" : "https://w3id.org/rec/core",
+    "instances" : 0,
+    "annotations" : {
+      "endpoint" : [ {
+        "identifier" : "endpoint",
+        "language" : "undefined",
+        "value" : "realestate",
+        "type" : "label"
+      } ],
+      "included" : [ {
+        "identifier" : "included",
+        "language" : "undefined",
+        "value" : "true",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "RealEstate",
+      "en" : "Real estate"
+    },
+    "subClasses" : [ "73", "75", "76", "77", "58", "78", "12", "79", "80", "50" ],
+    "comment" : {
+      "en" : "The legal/administrative representation of some lands and/or buildings."
+    },
+    "attributes" : [ "external" ],
+    "id" : "13",
+    "superClasses" : [ "57" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#CondominiumUnit",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CondominiumUnit"
+    },
+    "comment" : {
+      "en" : "An individual real estate unit within a condominium.",
+      "es" : "Unidad inmobiliaria individual perteneciente a un condominio. Permite distinguir la unidad ofrecida del condominio o lote PH que la contiene."
+    },
+    "attributes" : [ "external" ],
+    "id" : "77",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#UserAccount",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://rdfs.org/sioc/ns#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "UserAccount",
+      "en" : "User Account"
+    },
+    "comment" : {
+      "en" : "A user account in an online community site."
+    },
+    "attributes" : [ "external" ],
+    "id" : "72",
+    "superClasses" : [ "71" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#TotalSurface",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "TotalSurface"
+    },
+    "comment" : {
+      "en" : "The total surface area associated with a property.",
+      "es" : "Superficie total informada para un inmueble. El alcance de total depende de la fuente de datos; no debe suponerse que equivale a la suma de áreas cubierta y descubierta salvo que la fuente lo establezca."
+    },
+    "attributes" : [ "external" ],
+    "id" : "44",
+    "superClasses" : [ "41" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#ParkingLot",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "ParkingLot"
+    },
+    "comment" : {
+      "en" : "A real estate unit intended for parking vehicles.",
+      "es" : "Unidad inmobiliaria destinada al estacionamiento de vehículos, por ejemplo una cochera ofrecida como unidad independiente."
+    },
+    "attributes" : [ "external" ],
+    "id" : "75",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/rail#RailwayFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/rail",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "RailwayFeature"
+    },
+    "subClasses" : [ "0", "81" ],
+    "comment" : {
+      "en" : "A geographically represented railway entity, such as a station or railway line.",
+      "es" : "Entidad ferroviaria con representación geográfica, como una estación o una línea. Especializa geo:Feature y sirve de clase base para los elementos del módulo ferroviario."
+    },
+    "id" : "1",
+    "superClasses" : [ "20" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#SwimmingPool",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SwimmingPool"
+    },
+    "comment" : {
+      "en" : "A feature indicating whether a property has its own swimming pool.",
+      "es" : "Característica que expresa si el inmueble dispone de piscina propia. La clase identifica el atributo; el estado concreto se representa con el valor de la característica."
+    },
+    "attributes" : [ "external" ],
+    "id" : "82",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#Post",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://rdfs.org/sioc/ns#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Post",
+      "en" : "Post"
+    },
+    "subClasses" : [ "32" ],
+    "comment" : {
+      "en" : "An article or message that can be posted to a Forum."
+    },
+    "attributes" : [ "external" ],
+    "id" : "86",
+    "superClasses" : [ "87", "34" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/pronto#RealEstateListing",
+    "baseIri" : "http://sw.cientopolis.org/pronto",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "RealEstateListing"
+    },
+    "comment" : {
+      "en" : "A public advertisement of some real estate."
+    },
+    "attributes" : [ "external" ],
+    "id" : "32",
+    "superClasses" : [ "92", "86" ]
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#PriceSpecification",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://purl.org/goodrelations/v1",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "PriceSpecification",
+      "en" : "Price specification"
+    },
+    "subClasses" : [ "93" ],
+    "comment" : {
+      "en" : "The superclass of all price specifications."
+    },
+    "attributes" : [ "external" ],
+    "id" : "66"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Store",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Store"
+    },
+    "comment" : {
+      "en" : "A commercial premises offered as real estate.",
+      "es" : "Local o unidad de uso comercial ofrecida como inmueble. La clase identifica el tipo de propiedad, no la actividad comercial que eventualmente funcione allí."
+    },
+    "attributes" : [ "external" ],
+    "id" : "76",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#PreSale",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PreSale"
+    },
+    "comment" : {
+      "en" : "A boolean listing feature indicating that a property is offered for sale before it is completed, for example while it is under construction.",
+      "es" : "Característica del aviso que indica que el inmueble se ofrece antes de estar terminado, por ejemplo mientras está en construcción. No determina por sí sola una fecha de entrega ni el estado físico actual del inmueble."
+    },
+    "attributes" : [ "external" ],
+    "id" : "17",
+    "superClasses" : [ "11" ]
+  }, {
+    "iri" : "http://www.w3.org/2006/time#TemporalEntity",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "TemporalEntity"
+    },
+    "subClasses" : [ "89" ],
+    "attributes" : [ "external" ],
+    "id" : "98"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#SpatialObject",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SpatialObject"
+    },
+    "subClasses" : [ "20", "100" ],
+    "attributes" : [ "external" ],
+    "id" : "46"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#Locality",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Locality"
+    },
+    "comment" : {
+      "en" : "A locality represented as a geographic and administrative region.",
+      "es" : "Localidad representada como región geográfica y administrativa del conjunto de datos. Especializa ter:Region."
+    },
+    "id" : "24",
+    "superClasses" : [ "15" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Address",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Address"
+    },
+    "comment" : {
+      "en" : "A feature that represents the presence of an address for a real estate.",
+      "es" : "Característica que registra que un inmueble tiene una dirección postal. La instancia enlaza con el valor estructurado de la dirección mediante io:hasAddressValue."
+    },
+    "attributes" : [ "external" ],
+    "id" : "70",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#Province",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Province"
+    },
+    "comment" : {
+      "en" : "A province represented as an administrative and geographic region.",
+      "es" : "Provincia modelada como entidad geográfica y administrativa. Especializa ter:Region."
+    },
+    "id" : "23",
+    "superClasses" : [ "15" ]
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#Offering",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://purl.org/goodrelations/v1",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Offering",
+      "en" : "Offering"
+    },
+    "subClasses" : [ "32" ],
+    "comment" : {
+      "en" : "An offering represents the public, not necessarily binding, not necessarily exclusive, announcement by a gr:BusinessEntity to provide (or seek) a certain gr:BusinessFunction for a certain gr:ProductOrService to a specified target audience. An offering is specified by the type of product or service or bundle it refers to, what business function is being offered (sales, rental, ...), and a set of commercial properties. It can either refer to \r\n(1) a clearly specified instance (gr:Individual),\r\n(2) to a set of anonymous instances of a given type (gr:SomeItems),\r\n(3) a product model specification (gr:ProductOrServiceModel), see also section 3.3.3 of the GoodRelations Technical Report. \r\n\r\nAn offering may be constrained in terms of the eligible type of business partner, countries, quantities, and other commercial properties. The definition of the commercial properties, the type of product offered, and the business function are explained in other parts of this vocabulary in more detail.\r\n\r\nExample: Peter Miller offers to repair TV sets made by Siemens, Volkswagen Innsbruck sells a particular instance of a Volkswagen Golf at $10,000.\r\n\r\nCompatibility with schema.org: This class is a superclass to http://schema.org/Offer, since gr:Offering can also represent demand."
+    },
+    "attributes" : [ "external" ],
+    "id" : "92"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Entity",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "component" : [ {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "entities-activities",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ],
+      "dm" : [ {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. ",
+        "type" : "label"
+      } ],
+      "category" : [ {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "starting-point",
+        "type" : "label"
+      } ],
+      "constraints" : [ {
+        "identifier" : "constraints",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-constraints-20130430/#prov-dm-constraints-fig",
+        "type" : "label"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-Entity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Entity",
+      "undefined" : "Entity"
+    },
+    "subClasses" : [ "9" ],
+    "attributes" : [ "external" ],
+    "id" : "10"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#CoveredSurface",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "CoveredSurface"
+    },
+    "comment" : {
+      "en" : "The portion of a property's surface area that is covered.",
+      "es" : "Superficie del inmueble que está cubierta. El valor cuantitativo se vincula con io:hasSurfaceValue; debe distinguirse de la superficie descubierta, del terreno y de la superficie total."
+    },
+    "attributes" : [ "external" ],
+    "id" : "43",
+    "superClasses" : [ "41" ]
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "id" : "109",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "35",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "112",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "113",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "114",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "29",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "105",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "102",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Municipality",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Municipality"
+    },
+    "comment" : {
+      "en" : "A municipality or partido within a province, represented as a geographic region.",
+      "es" : "Municipio o partido perteneciente a una provincia, representado como región administrativa. Puede usarse para identificar el componente municipal de una dirección postal."
+    },
+    "attributes" : [ "external" ],
+    "id" : "119",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#RealEstateFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "RealEstateFeature"
+    },
+    "subClasses" : [ "6", "41", "120", "5", "82", "61", "55", "74", "121", "36", "2", "70" ],
+    "comment" : {
+      "en" : "A feature that describes the real estate itself.",
+      "es" : "Característica cuyo sujeto es el inmueble, como su dirección, superficie, antigüedad, orientación o condición del lote. Se enlaza con rec:RealEstate mediante io:hasRealEstateFeature."
+    },
+    "attributes" : [ "external" ],
+    "id" : "3",
+    "superClasses" : [ "9" ]
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "84",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "60",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "49",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "48",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Apartment",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Apartment"
+    },
+    "comment" : {
+      "en" : "A real estate unit configured as an apartment.",
+      "es" : "Unidad inmobiliaria configurada como departamento, normalmente una vivienda individual dentro de un edificio o conjunto. Clasifica la unidad ofrecida y no el aviso ni necesariamente el edificio completo."
+    },
+    "attributes" : [ "external" ],
+    "id" : "80",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "116",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "baseIri" : "http://www.w3.org/2000/01/rdf-schema",
+    "id" : "64",
+    "label" : {
+      "IRI-based" : "Literal",
+      "undefined" : "Literal"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#SoftwareAgent",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "component" : [ {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "agents-responsibility",
+        "type" : "label"
+      }, {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "agents-responsibility",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#",
+        "type" : "iri"
+      }, {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ],
+      "dm" : [ {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-dm.html#term-agent",
+        "type" : "label"
+      }, {
+        "identifier" : "dm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "A software agent is running software.",
+        "type" : "label"
+      }, {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "A software agent is running software.",
+        "type" : "label"
+      } ],
+      "category" : [ {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "expanded",
+        "type" : "label"
+      }, {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "expanded",
+        "type" : "label"
+      } ],
+      "n" : [ {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2013/REC-prov-n-20130430/#expression-types",
+        "type" : "label"
+      }, {
+        "identifier" : "n",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/TR/2012/WD-prov-dm-20120703/prov-n.html#expression-types",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "SoftwareAgent",
+      "undefined" : "SoftwareAgent"
+    },
+    "attributes" : [ "external" ],
+    "id" : "37",
+    "superClasses" : [ "27" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#float",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "118",
+    "label" : {
+      "IRI-based" : "float"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "122",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#UnitPriceSpecification",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "UnitPriceSpecification"
+    },
+    "attributes" : [ "external" ],
+    "id" : "93",
+    "superClasses" : [ "66" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#FacadeOrientation",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "FacadeOrientation"
+    },
+    "comment" : {
+      "en" : "The compass orientation of a building facade.",
+      "es" : "Orientación de una fachada con respecto a los puntos cardinales. El valor concreto se registra como literal mediante io:hasLiteralValue."
+    },
+    "attributes" : [ "external" ],
+    "id" : "120",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#House",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "House"
+    },
+    "comment" : {
+      "en" : "A residential building intended to serve as a dwelling.",
+      "es" : "Edificio residencial concebido para servir como vivienda. Se usa para clasificar la casa ofrecida como inmueble, no una habitación ni una característica residencial aislada."
+    },
+    "attributes" : [ "external" ],
+    "id" : "78",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "https://w3id.org/rec/core/Region",
+    "baseIri" : "https://w3id.org/rec/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Region",
+      "en" : "Region"
+    },
+    "subClasses" : [ "127", "128", "119", "40", "15" ],
+    "comment" : {
+      "en" : "An administrative geospatial unit larger than the individual real estate. For instance, \"Lombary\", \"North America\", \"The Back Bay\", \"Elnätsområde Syd\", etc."
+    },
+    "attributes" : [ "external" ],
+    "id" : "21",
+    "superClasses" : [ "62" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#GatedNeighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "GatedNeighborhood",
+      "es" : "Barrio cerrado"
+    },
+    "comment" : {
+      "en" : "A residential neighborhood with controlled access, including gated communities and country clubs.",
+      "es" : "Barrio residencial de acceso controlado, incluidos barrios cerrados y clubes de campo, representado como región geográfica. Especializa ter:Neighborhood."
+    },
+    "id" : "132",
+    "superClasses" : [ "25" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#PopularNeighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PopularNeighborhood",
+      "es" : "Barrio popular"
+    },
+    "comment" : {
+      "en" : "A working-class neighborhood listed in Argentina's RENABAP registry.",
+      "es" : "Barrio popular incluido en el registro RENABAP de Argentina y representado como región geográfica. Especializa ter:Neighborhood."
+    },
+    "id" : "141",
+    "superClasses" : [ "25" ]
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#Item",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Item"
+    },
+    "subClasses" : [ "86" ],
+    "attributes" : [ "external" ],
+    "id" : "34"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/rail#Station",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/rail",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Station"
+    },
+    "comment" : {
+      "en" : "A railway station represented as a geographic feature.",
+      "es" : "Estación ferroviaria representada como entidad geográfica. Especializa rail:RailwayFeature."
+    },
+    "id" : "81",
+    "superClasses" : [ "1" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Town",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Town"
+    },
+    "comment" : {
+      "en" : "A locality or municipal subdivision, such as a delegation, within a municipality.",
+      "es" : "Localidad o subdivisión de un municipio, como una delegación, representada como región. Puede identificar el componente de localidad de una dirección postal."
+    },
+    "attributes" : [ "external" ],
+    "id" : "127",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#GatedNeighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "GatedNeighborhood"
+    },
+    "comment" : {
+      "en" : "A residential neighborhood with controlled access, including gated communities and country clubs.",
+      "es" : "Barrio residencial de acceso controlado, como un barrio cerrado o club de campo. Especializa io:Neighborhood y clasifica el barrio, no un inmueble individual."
+    },
+    "attributes" : [ "external" ],
+    "id" : "157",
+    "superClasses" : [ "128" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#MaintenanceFee",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "MaintenanceFee"
+    },
+    "comment" : {
+      "en" : "A recurring fee for the maintenance or shared expenses of a property.",
+      "es" : "Característica del aviso que representa un cargo periódico por mantenimiento, expensas o gastos comunes asociados al inmueble ofrecido."
+    },
+    "attributes" : [ "external" ],
+    "id" : "67",
+    "superClasses" : [ "19" ]
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#Geometry",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Geometry"
+    },
+    "attributes" : [ "external" ],
+    "id" : "100",
+    "superClasses" : [ "46" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Province",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Province"
+    },
+    "comment" : {
+      "en" : "A province represented as an administrative and geographic region.",
+      "es" : "Provincia representada como región administrativa y geográfica. Puede utilizarse para identificar la provincia de una dirección postal."
+    },
+    "attributes" : [ "external" ],
+    "id" : "40",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#PopularNeighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "PopularNeighborhood"
+    },
+    "comment" : {
+      "en" : "A working-class neighborhood listed in Argentina's RENABAP registry.",
+      "es" : "Barrio popular identificado en el Registro Nacional de Barrios Populares (RENABAP) de Argentina. Esta clase expresa esa clasificación y no sustituye la identidad territorial, la dirección ni la geometría del barrio."
+    },
+    "attributes" : [ "external" ],
+    "id" : "175",
+    "superClasses" : [ "128" ]
+  }, {
+    "iri" : "https://w3id.org/rec/core/SpaceCollection",
+    "baseIri" : "https://w3id.org/rec/core",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "SpaceCollection"
+    },
+    "subClasses" : [ "13" ],
+    "attributes" : [ "external" ],
+    "id" : "57",
+    "superClasses" : [ "56" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "95",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#Neighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Neighborhood"
+    },
+    "subClasses" : [ "141", "132" ],
+    "comment" : {
+      "en" : "A neighborhood represented as a geographic region.",
+      "es" : "Barrio representado como región geográfica, con posibilidad de asociarle una geometría. Especializa ter:Region."
+    },
+    "id" : "25",
+    "superClasses" : [ "15" ]
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "id" : "185",
+    "label" : {
+      "IRI-based" : "wktLiteral"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "90",
+    "label" : {
+      "IRI-based" : "dateTimeStamp"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "97",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#LotSide",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "LotSide"
+    },
+    "comment" : {
+      "en" : "A measurable side or boundary segment of a lot.",
+      "es" : "Segmento medible de un lado o límite de un lote, por ejemplo un frente o un tramo de profundidad. Su medida se vincula mediante io:hasLength con una especificación cuantitativa."
+    },
+    "attributes" : [ "external" ],
+    "id" : "6",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#Space",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Space"
+    },
+    "attributes" : [ "external" ],
+    "id" : "103"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Farm",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Farm",
+      "es" : "Campo"
+    },
+    "comment" : {
+      "en" : "A rural property used for agricultural or related purposes.",
+      "es" : "Inmueble rural, denominado Campo en español, destinado a actividades agrícolas, ganaderas u otros usos rurales relacionados."
+    },
+    "attributes" : [ "external" ],
+    "id" : "79",
+    "superClasses" : [ "13" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#Neighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Neighborhood"
+    },
+    "subClasses" : [ "175", "157" ],
+    "comment" : {
+      "en" : "A neighborhood represented as a geographic region.",
+      "es" : "Barrio asociado a una dirección o a un inmueble. La clase genérica no presupone que el barrio pertenezca a una categoría especial ni a un registro oficial."
+    },
+    "attributes" : [ "external" ],
+    "id" : "128",
+    "superClasses" : [ "21" ]
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#FOT",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "FOT"
+    },
+    "comment" : {
+      "en" : "The total floor area ratio (FOT), relating a building's total floor area to its lot area.",
+      "es" : "Factor de Ocupación Total: indicador urbanístico que relaciona la superficie total edificable con la superficie del lote. Representa un factor o razón y no una medida de área en sí misma."
+    },
+    "attributes" : [ "external" ],
+    "id" : "121",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "http://xmlns.com/foaf/0.1/Document",
+    "baseIri" : "http://xmlns.com/foaf/0.1",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Document"
+    },
+    "subClasses" : [ "86" ],
+    "attributes" : [ "external" ],
+    "id" : "87"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#Department",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Department"
+    },
+    "comment" : {
+      "en" : "An administrative subdivision of a province; in Buenos Aires Province, this corresponds to a partido.",
+      "es" : "Subdivisión administrativa de una provincia; en la provincia de Buenos Aires corresponde a un partido. Especializa ter:Region."
+    },
+    "id" : "22",
+    "superClasses" : [ "15" ]
+  }, {
+    "iri" : "http://www.w3.org/2006/time#Instant",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "instances" : 0,
+    "label" : {
+      "IRI-based" : "Instant"
+    },
+    "attributes" : [ "external" ],
+    "id" : "89",
+    "superClasses" : [ "98" ]
+  } ],
+  "property" : [ {
+    "id" : "4",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "14",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "28",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "31",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "33",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "38",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "47",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "53",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "63",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "65",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "69",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "83",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "85",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "88",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "91",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "7",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "94",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "96",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "99",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "101",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "104",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "107",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "108",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "110",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "111",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "115",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "117",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "54",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "123",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "124",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "125",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "126",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "129",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "130",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "131",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "133",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "134",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "135",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "136",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "137",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "138",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "139",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "140",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "16",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "106",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "142",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "143",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "144",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "145",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "146",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "147",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "148",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "149",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "150",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "151",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "152",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "153",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "154",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "155",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "156",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "158",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "159",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "160",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "161",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "162",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "163",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "164",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "165",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "166",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "167",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "168",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "169",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "170",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "171",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "172",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "173",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "174",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "176",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "177",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "178",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "30",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "179",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "180",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "181",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "182",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "183",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "184",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "8",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "186",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "187",
+    "type" : "owl:allValuesFrom"
+  }, {
+    "id" : "188",
+    "type" : "owl:someValuesFrom"
+  }, {
+    "id" : "189",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "190",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "191",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "192",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "193",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "194",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "195",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "196",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "197",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "198",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "199",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "200",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "201",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "202",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "203",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "204",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "205",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "206",
+    "type" : "rdfs:SubClassOf"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasLotSide",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "hasLotSide"
+    },
+    "domain" : "5",
+    "subproperty" : [ "7", "8" ],
+    "comment" : {
+      "en" : "Links a lot-dimensions feature to a measurable side or boundary segment of the lot.",
+      "es" : "Vincula una característica de dimensiones del lote con uno de sus lados o segmentos medibles de límite."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "4"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology/ter#locatedIn",
+    "baseIri" : "http://sw.cientopolis.org/inmontology/ter",
+    "range" : "15",
+    "label" : {
+      "IRI-based" : "locatedIn"
+    },
+    "superproperty" : [ "16" ],
+    "domain" : "15",
+    "attributes" : [ "transitive", "object" ],
+    "id" : "14"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "hasFeature"
+    },
+    "domain" : "29",
+    "subproperty" : [ "30", "31" ],
+    "comment" : {
+      "en" : "Links a real estate entity or listing to one of its features.",
+      "es" : "Vincula un inmueble o una publicación con una de sus características."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "28"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasListingFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "11",
+    "label" : {
+      "IRI-based" : "hasListingFeature"
+    },
+    "superproperty" : [ "28" ],
+    "domain" : "32",
+    "comment" : {
+      "en" : "Links a real estate listing to a feature that describes the listing or its offer, rather than the real estate itself.",
+      "es" : "Vincula una publicación inmobiliaria con una característica que describe el aviso o sus condiciones de oferta, y no el inmueble en sí."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "31"
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#about",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "range" : "35",
+    "label" : {
+      "IRI-based" : "about"
+    },
+    "domain" : "34",
+    "attributes" : [ "external", "object" ],
+    "id" : "33"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#province",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "40",
+    "label" : {
+      "IRI-based" : "province"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "Identifies the province component of a postal address, when known.",
+      "es" : "Identifica la provincia de una dirección postal, cuando se conoce."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "38"
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#hasUnitOfMeasurement",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "range" : "49",
+    "label" : {
+      "IRI-based" : "hasUnitOfMeasurement"
+    },
+    "domain" : "48",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "47"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasSurfaceValue",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "51",
+    "label" : {
+      "IRI-based" : "hasSurfaceValue"
+    },
+    "superproperty" : [ "54" ],
+    "domain" : "41",
+    "comment" : {
+      "en" : "Links a surface feature to a quantitative size specification, including its value and unit of measurement.",
+      "es" : "Vincula una característica de superficie con una especificación cuantitativa de tamaño, que incluye valor y unidad de medida."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "53"
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#hasValue",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "range" : "60",
+    "label" : {
+      "IRI-based" : "hasValue"
+    },
+    "domain" : "52",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://purl.org/dc/terms/issued",
+    "baseIri" : "http://purl.org/dc/terms",
+    "range" : "64",
+    "label" : {
+      "IRI-based" : "issued"
+    },
+    "domain" : "48",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "63"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasPriceValue",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "66",
+    "label" : {
+      "IRI-based" : "hasPriceValue"
+    },
+    "superproperty" : [ "54" ],
+    "domain" : "19",
+    "comment" : {
+      "en" : "Links a price feature to a GoodRelations price specification, which can carry an amount and currency.",
+      "es" : "Vincula una característica de precio con una especificación de precio de GoodRelations, que puede incluir importe y moneda."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "65"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasAddressValue",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "39",
+    "label" : {
+      "IRI-based" : "hasAddressValue"
+    },
+    "superproperty" : [ "54" ],
+    "domain" : "70",
+    "comment" : {
+      "en" : "Links an address feature to its structured postal address value.",
+      "es" : "Vincula una característica de dirección con su valor de dirección postal estructurado."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "69"
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#has_creator",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "range" : "72",
+    "label" : {
+      "IRI-based" : "has_creator"
+    },
+    "domain" : "84",
+    "attributes" : [ "external", "object" ],
+    "id" : "83"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasAttributedTo",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "27",
+    "annotations" : {
+      "inverse" : [ {
+        "identifier" : "inverse",
+        "language" : "undefined",
+        "value" : "contributed",
+        "type" : "label"
+      } ],
+      "component" : [ {
+        "identifier" : "component",
+        "language" : "undefined",
+        "value" : "agents-responsibility",
+        "type" : "label"
+      } ],
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      }, {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "Attribution is the ascribing of an entity to an agent.",
+        "type" : "label"
+      } ],
+      "category" : [ {
+        "identifier" : "category",
+        "language" : "undefined",
+        "value" : "starting-point",
+        "type" : "label"
+      } ],
+      "qualifiedForm" : [ {
+        "identifier" : "qualifiedForm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#qualifiedAttribution",
+        "type" : "iri"
+      }, {
+        "identifier" : "qualifiedForm",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov#Attribution",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "wasAttributedTo",
+      "undefined" : "wasAttributedTo"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Attribution is the ascribing of an entity to an agent."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "85"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#inXSDDateTimeStamp",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "90",
+    "label" : {
+      "IRI-based" : "inXSDDateTimeStamp"
+    },
+    "domain" : "89",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "88"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#reviewedBy",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "72",
+    "label" : {
+      "IRI-based" : "reviewedBy"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Links a feature to the user account that reviewed it.",
+      "es" : "Vincula una característica con la cuenta de usuario que la revisó."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "91"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasDepthSide",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "hasDepthSide"
+    },
+    "superproperty" : [ "4" ],
+    "domain" : "5",
+    "comment" : {
+      "en" : "Links lot dimensions to a depth-side segment; multiple values can represent irregular or segmented boundaries.",
+      "es" : "Vincula las dimensiones de un lote con un segmento de profundidad; varios valores pueden representar límites irregulares o segmentados."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#hasCurrency",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "range" : "95",
+    "label" : {
+      "IRI-based" : "hasCurrency"
+    },
+    "domain" : "66",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "94"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#address",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "97",
+    "label" : {
+      "IRI-based" : "address"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "Street name and number recorded as the textual value of a postal address.",
+      "es" : "Calle y altura registradas como valor textual de una dirección postal."
+    },
+    "attributes" : [ "datatype", "external" ],
+    "id" : "96"
+  }, {
+    "range" : "92",
+    "domain" : "32",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "99"
+  }, {
+    "iri" : "http://rdfs.org/sioc/ns#has_space",
+    "baseIri" : "http://rdfs.org/sioc/ns",
+    "range" : "103",
+    "label" : {
+      "IRI-based" : "has_space"
+    },
+    "domain" : "102",
+    "attributes" : [ "external", "object" ],
+    "id" : "101"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#hasTime",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "98",
+    "annotations" : {
+      "editorialNote" : [ {
+        "identifier" : "editorialNote",
+        "language" : "es",
+        "value" : "Característica arriesgada -añadida en la revisión del 2017 que no ha sido todavía utilizada de forma amplia.",
+        "type" : "label"
+      }, {
+        "identifier" : "editorialNote",
+        "language" : "en",
+        "value" : "Feature at risk - added in 2017 revision, and not yet widely used. ",
+        "type" : "label"
+      } ],
+      "definition" : [ {
+        "identifier" : "definition",
+        "language" : "en",
+        "value" : "Supports the association of a temporal entity (instant or interval) to any thing",
+        "type" : "label"
+      }, {
+        "identifier" : "definition",
+        "language" : "es",
+        "value" : "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasTime",
+      "en" : "has time",
+      "es" : "tiene tiempo"
+    },
+    "domain" : "105",
+    "subproperty" : [ "106" ],
+    "comment" : {
+      "en" : "Supports the association of a temporal entity (instant or interval) to any thing",
+      "es" : "Proporciona soporte a la asociación de una entidad temporal (instante o intervalo) a cualquier cosa."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "104"
+  }, {
+    "range" : "9",
+    "domain" : "11",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "107"
+  }, {
+    "range" : "9",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "108"
+  }, {
+    "range" : "46",
+    "domain" : "100",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "110"
+  }, {
+    "range" : "46",
+    "domain" : "20",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "111"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasLiteralValue",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "116",
+    "label" : {
+      "IRI-based" : "hasLiteralValue"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Associates a feature with a literal value, such as a number, text, or boolean.",
+      "es" : "Asocia una característica con un valor literal, como un número, texto o valor booleano."
+    },
+    "attributes" : [ "datatype", "external" ],
+    "id" : "115"
+  }, {
+    "iri" : "http://purl.org/goodrelations/v1#hasCurrencyValue",
+    "baseIri" : "http://purl.org/goodrelations/v1",
+    "range" : "118",
+    "label" : {
+      "IRI-based" : "hasCurrencyValue"
+    },
+    "domain" : "66",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "117"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasValue",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "29",
+    "label" : {
+      "IRI-based" : "hasValue"
+    },
+    "domain" : "9",
+    "subproperty" : [ "53", "65", "69" ],
+    "comment" : {
+      "en" : "Generic relation from a feature to the resource that represents its value; specialized by address, price, and surface value properties.",
+      "es" : "Relación genérica entre una característica y el recurso que representa su valor; tiene especializaciones para direcciones, precios y superficies."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "54"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#curatedBy",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "72",
+    "label" : {
+      "IRI-based" : "curatedBy"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Links a feature to the user account that curated or enriched it.",
+      "es" : "Vincula una característica con la cuenta de usuario que la curó o enriqueció."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "123"
+  }, {
+    "range" : "3",
+    "domain" : "70",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "124"
+  }, {
+    "range" : "27",
+    "domain" : "37",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "125"
+  }, {
+    "range" : "27",
+    "domain" : "26",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "126"
+  }, {
+    "range" : "3",
+    "domain" : "121",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "129"
+  }, {
+    "range" : "3",
+    "domain" : "74",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "130"
+  }, {
+    "range" : "3",
+    "domain" : "2",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "131"
+  }, {
+    "range" : "3",
+    "domain" : "36",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "133"
+  }, {
+    "range" : "3",
+    "domain" : "82",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "134"
+  }, {
+    "range" : "3",
+    "domain" : "5",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "135"
+  }, {
+    "range" : "3",
+    "domain" : "55",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "136"
+  }, {
+    "range" : "3",
+    "domain" : "61",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "137"
+  }, {
+    "range" : "3",
+    "domain" : "120",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "138"
+  }, {
+    "range" : "3",
+    "domain" : "41",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "139"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasLength",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "51",
+    "label" : {
+      "IRI-based" : "hasLength"
+    },
+    "domain" : "6",
+    "comment" : {
+      "en" : "Links a measurable lot-side segment to its quantitative length specification.",
+      "es" : "Vincula un segmento medible del lote con su especificación cuantitativa de longitud."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "140"
+  }, {
+    "iri" : "https://w3id.org/rec/core/locatedIn",
+    "baseIri" : "https://w3id.org/rec/core",
+    "range" : "62",
+    "label" : {
+      "IRI-based" : "locatedIn",
+      "en" : "located in"
+    },
+    "domain" : "113",
+    "subproperty" : [ "14" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "16"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasTime",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "29",
+    "label" : {
+      "IRI-based" : "hasTime"
+    },
+    "superproperty" : [ "104" ],
+    "domain" : "9",
+    "comment" : {
+      "en" : "Associates a feature with the instant or interval at which its value was recorded or applies.",
+      "es" : "Asocia una característica con el instante o intervalo en que se registró su valor o en que resulta válido."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "106"
+  }, {
+    "range" : "3",
+    "domain" : "6",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "142"
+  }, {
+    "range" : "15",
+    "domain" : "23",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "143"
+  }, {
+    "range" : "15",
+    "domain" : "22",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "144"
+  }, {
+    "range" : "15",
+    "domain" : "25",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "145"
+  }, {
+    "range" : "15",
+    "domain" : "24",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "146"
+  }, {
+    "range" : "11",
+    "domain" : "17",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "147"
+  }, {
+    "range" : "10",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "148"
+  }, {
+    "range" : "11",
+    "domain" : "19",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "149"
+  }, {
+    "range" : "11",
+    "domain" : "18",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "150"
+  }, {
+    "range" : "13",
+    "domain" : "75",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "151"
+  }, {
+    "range" : "13",
+    "domain" : "73",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "152"
+  }, {
+    "range" : "13",
+    "domain" : "77",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "153"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#municipality",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "119",
+    "label" : {
+      "IRI-based" : "municipality"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "Identifies the municipality or partido component of a postal address, when known.",
+      "es" : "Identifica el municipio o partido de una dirección postal, cuando se conoce."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "154"
+  }, {
+    "range" : "13",
+    "domain" : "76",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "155"
+  }, {
+    "range" : "52",
+    "domain" : "51",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "156"
+  }, {
+    "range" : "71",
+    "domain" : "72",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "158"
+  }, {
+    "range" : "19",
+    "domain" : "68",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "159"
+  }, {
+    "range" : "34",
+    "domain" : "86",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "160"
+  }, {
+    "range" : "56",
+    "domain" : "57",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "161"
+  }, {
+    "range" : "19",
+    "domain" : "67",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "162"
+  }, {
+    "range" : "62",
+    "domain" : "21",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "163"
+  }, {
+    "range" : "21",
+    "domain" : "119",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "164"
+  }, {
+    "range" : "21",
+    "domain" : "128",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "165"
+  }, {
+    "range" : "21",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "166"
+  }, {
+    "range" : "21",
+    "domain" : "40",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "167"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#hasGeometry",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "range" : "100",
+    "label" : {
+      "IRI-based" : "hasGeometry"
+    },
+    "domain" : "112",
+    "attributes" : [ "external", "object" ],
+    "id" : "168"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#town",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "127",
+    "label" : {
+      "IRI-based" : "town"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "Identifies the town or locality component of a postal address, when known.",
+      "es" : "Identifica la localidad de una dirección postal, cuando se conoce."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "169"
+  }, {
+    "iri" : "http://sw.cientopolis.org/pronto#has_number_of_rooms",
+    "baseIri" : "http://sw.cientopolis.org/pronto",
+    "range" : "109",
+    "label" : {
+      "IRI-based" : "has_number_of_rooms"
+    },
+    "domain" : "48",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "170"
+  }, {
+    "range" : "20",
+    "domain" : "15",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "171"
+  }, {
+    "range" : "20",
+    "domain" : "1",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "172"
+  }, {
+    "range" : "21",
+    "domain" : "127",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "173"
+  }, {
+    "range" : "41",
+    "domain" : "43",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "174"
+  }, {
+    "range" : "41",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "176"
+  }, {
+    "range" : "41",
+    "domain" : "45",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "177"
+  }, {
+    "range" : "41",
+    "domain" : "44",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "178"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasRealEstateFeature",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "3",
+    "label" : {
+      "IRI-based" : "hasRealEstateFeature"
+    },
+    "superproperty" : [ "28" ],
+    "domain" : "13",
+    "comment" : {
+      "en" : "Links a real estate entity to a feature that describes the property itself.",
+      "es" : "Vincula un inmueble con una característica que describe la propiedad misma."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "30"
+  }, {
+    "range" : "66",
+    "domain" : "93",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "179"
+  }, {
+    "range" : "98",
+    "domain" : "89",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "180"
+  }, {
+    "range" : "52",
+    "domain" : "92",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "181"
+  }, {
+    "range" : "66",
+    "domain" : "52",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "182"
+  }, {
+    "range" : "100",
+    "domain" : "20",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "183"
+  }, {
+    "range" : "66",
+    "domain" : "92",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "184"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#hasFrontSide",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "6",
+    "label" : {
+      "IRI-based" : "hasFrontSide"
+    },
+    "superproperty" : [ "4" ],
+    "domain" : "5",
+    "comment" : {
+      "en" : "Links lot dimensions to a front-side segment; multiple values can represent lots with more than one frontage.",
+      "es" : "Vincula las dimensiones de un lote con un segmento de frente; varios valores pueden representar lotes con más de un frente."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "8"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#neighborhood",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "128",
+    "label" : {
+      "IRI-based" : "neighborhood"
+    },
+    "domain" : "39",
+    "comment" : {
+      "en" : "Identifies the neighborhood component of a postal address, when known.",
+      "es" : "Identifica el barrio de una dirección postal, cuando se conoce."
+    },
+    "attributes" : [ "external", "object" ],
+    "id" : "186"
+  }, {
+    "iri" : "https://w3id.org/rec/core/includes",
+    "baseIri" : "https://w3id.org/rec/core",
+    "range" : "62",
+    "label" : {
+      "IRI-based" : "includes"
+    },
+    "domain" : "13",
+    "attributes" : [ "external", "allValues", "object" ],
+    "id" : "187"
+  }, {
+    "iri" : "https://w3id.org/rec/core/includes",
+    "baseIri" : "https://w3id.org/rec/core",
+    "range" : "62",
+    "label" : {
+      "IRI-based" : "includes"
+    },
+    "domain" : "13",
+    "attributes" : [ "external", "someValues", "object" ],
+    "id" : "188"
+  }, {
+    "range" : "128",
+    "domain" : "175",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "189"
+  }, {
+    "range" : "86",
+    "domain" : "32",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "190"
+  }, {
+    "range" : "87",
+    "domain" : "86",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "191"
+  }, {
+    "iri" : "http://www.opengis.net/ont/geosparql#asWKT",
+    "baseIri" : "http://www.opengis.net/ont/geosparql",
+    "range" : "185",
+    "label" : {
+      "IRI-based" : "asWKT"
+    },
+    "domain" : "100",
+    "attributes" : [ "datatype", "external" ],
+    "id" : "192"
+  }, {
+    "range" : "128",
+    "domain" : "157",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "193"
+  }, {
+    "range" : "1",
+    "domain" : "81",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "194"
+  }, {
+    "range" : "1",
+    "domain" : "0",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "195"
+  }, {
+    "range" : "25",
+    "domain" : "132",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "196"
+  }, {
+    "range" : "25",
+    "domain" : "141",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "197"
+  }, {
+    "range" : "57",
+    "domain" : "13",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "198"
+  }, {
+    "range" : "13",
+    "domain" : "50",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "199"
+  }, {
+    "iri" : "http://sw.cientopolis.org/inmontology#dimensionExpression",
+    "baseIri" : "http://sw.cientopolis.org/inmontology",
+    "range" : "122",
+    "label" : {
+      "IRI-based" : "dimensionExpression"
+    },
+    "domain" : "5",
+    "comment" : {
+      "en" : "Textual expression of lot dimensions, retained when the source provides measurements in a combined or irregular form.",
+      "es" : "Expresión textual de las dimensiones del lote, conservada cuando la fuente presenta las medidas en un formato combinado o irregular."
+    },
+    "attributes" : [ "datatype", "external" ],
+    "id" : "200"
+  }, {
+    "iri" : "https://w3id.org/rec/core/includes",
+    "baseIri" : "https://w3id.org/rec/core",
+    "range" : "114",
+    "label" : {
+      "IRI-based" : "includes"
+    },
+    "domain" : "56",
+    "attributes" : [ "external", "object" ],
+    "id" : "201"
+  }, {
+    "range" : "13",
+    "domain" : "80",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "202"
+  }, {
+    "range" : "13",
+    "domain" : "78",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "203"
+  }, {
+    "range" : "13",
+    "domain" : "58",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "204"
+  }, {
+    "range" : "13",
+    "domain" : "79",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "205"
+  }, {
+    "range" : "13",
+    "domain" : "12",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "206"
+  } ]
+}
